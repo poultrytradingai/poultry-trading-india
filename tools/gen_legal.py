@@ -139,7 +139,7 @@ def contact():
     p = ROOT / 'public' / 'contact' / 'index.html'
     html = p.read_text(encoding='utf-8')
     html = fix_head(html, '<link rel="stylesheet" href="/assets/listform.css?v=3">')
-    html = re.sub(r'<script src="/assets/forms\.js[^"]*"></script>', '<script src="/assets/forms.js?v=3"></script>', html)
+    html = re.sub(r'<script src="/assets/forms\.js[^"]*"></script>', '<script src="/assets/forms.js?v=4"></script>', html)
     html = set_body(html, CONTACT)
     p.write_text(html, encoding='utf-8', newline='\n')
 

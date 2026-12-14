@@ -23,7 +23,10 @@
     var sel = document.querySelector('#country option[value=""]');
     if (pick && !fillSub.hint) fillSub.hint = pick.outerHTML;
     var first = !v && fillSub.hint ? fillSub.hint : '<option value="">' + (sel ? sel.textContent : 'Select') + '</option>';
-    sub.innerHTML = first + list.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+    var lab = {};
+    Array.prototype.forEach.call((document.getElementById('subtx') || { content: document.createDocumentFragment() }).content.querySelectorAll('i'), function (i) { lab[i.getAttribute('data-v')] = i.textContent; });
+    var e = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    sub.innerHTML = first + list.map(function (s) { return '<option value="' + e(s) + '">' + e(lab[s] || s) + '</option>'; }).join('');
     if (trainerBox) trainerBox.hidden = !isTrainer(v);
   }
   if (sub && window.CATS) {

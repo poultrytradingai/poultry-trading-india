@@ -1,0 +1,73 @@
+op_broiler_farming_course|ਬ੍ਰਾਇਲਰ ਪਾਲਣ ਕੋਰਸ
+op_layer_farming_course|ਲੇਅਰ ਪਾਲਣ ਕੋਰਸ
+op_desi_country_chicken_course|ਦੇਸੀ ਮੁਰਗੀ ਕੋਰਸ
+op_hatchery_breeding_course|ਹੈਚਰੀ ਅਤੇ ਬ੍ਰੀਡਿੰਗ ਕੋਰਸ
+op_feed_health_course|ਫੀਡ ਅਤੇ ਸਿਹਤ ਕੋਰਸ
+op_poultry_business_course|ਪੋਲਟਰੀ ਬਿਜ਼ਨਸ ਕੋਰਸ
+op_other|ਹੋਰ
+op_broiler_chicks|ਬ੍ਰਾਇਲਰ ਚੂਚੇ
+op_layer_chicks|ਲੇਅਰ ਚੂਚੇ
+op_breeder_parent_stock|ਬ੍ਰੀਡਰ / ਪੇਰੈਂਟ ਸਟਾਕ
+op_hatching_eggs|ਹੈਚਿੰਗ ਆਂਡੇ
+op_broiler_farm|ਬ੍ਰਾਇਲਰ ਫਾਰਮ
+op_layer_farm|ਲੇਅਰ ਫਾਰਮ
+op_breeder_farm|ਬ੍ਰੀਡਰ ਫਾਰਮ
+op_contract_farming|ਕੰਟਰੈਕਟ ਫਾਰਮਿੰਗ
+op_broiler_feed|ਬ੍ਰਾਇਲਰ ਫੀਡ
+op_layer_feed|ਲੇਅਰ ਫੀਡ
+op_feed_ingredients|ਫੀਡ ਸਮੱਗਰੀ
+op_premix_additives|ਪ੍ਰੀਮਿਕਸ ਅਤੇ ਐਡਿਟਿਵ
+op_dressed_chicken|ਡ੍ਰੈੱਸਡ ਚਿਕਨ
+op_frozen_chicken|ਫ੍ਰੋਜ਼ਨ ਚਿਕਨ
+op_processed_value_added|ਪ੍ਰੋਸੈੱਸਡ / ਵੈਲਿਊ-ਐਡਿਡ
+op_slaughterhouse|ਬੁੱਚੜਖ਼ਾਨਾ
+op_meat_exporter|ਮੀਟ ਨਿਰਯਾਤਕ
+op_table_eggs|ਟੇਬਲ ਆਂਡੇ
+op_egg_products|ਆਂਡਿਆਂ ਦੇ ਉਤਪਾਦ
+op_egg_exporter|ਆਂਡਾ ਨਿਰਯਾਤਕ
+op_egg_trays_packaging|ਆਂਡਾ ਟ੍ਰੇ ਅਤੇ ਪੈਕਿੰਗ
+op_cages_housing|ਪਿੰਜਰੇ ਅਤੇ ਸ਼ੈੱਡ
+op_feeders_drinkers|ਫੀਡਰ ਅਤੇ ਡ੍ਰਿੰਕਰ
+op_incubators_hatchery_equipment|ਇਨਕਿਊਬੇਟਰ ਅਤੇ ਹੈਚਰੀ ਉਪਕਰਣ
+op_climate_control|ਤਾਪਮਾਨ ਕੰਟਰੋਲ
+op_software|ਸਾਫਟਵੇਅਰ
+op_vaccines|ਟੀਕੇ
+op_medicines|ਦਵਾਈਆਂ
+op_diagnostics|ਜਾਂਚ (ਡਾਇਗਨੌਸਟਿਕਸ)
+op_veterinarian_consultant|ਪਸ਼ੂ ਡਾਕਟਰ / ਸਲਾਹਕਾਰ
+op_biosecurity|ਬਾਇਓਸਕਿਓਰਿਟੀ
+op_live_bird_trader|ਜਿਊਂਦੇ ਪੰਛੀ ਵਪਾਰੀ
+op_meat_trader|ਮੀਟ ਵਪਾਰੀ
+op_egg_trader|ਆਂਡਾ ਵਪਾਰੀ
+op_import_export_trader|ਆਯਾਤ / ਨਿਰਯਾਤ ਵਪਾਰੀ
+op_retail_shop|ਪ੍ਰਚੂਨ ਦੁਕਾਨ
+op_cold_chain|ਕੋਲਡ ਚੇਨ
+op_transport|ਟ੍ਰਾਂਸਪੋਰਟ
+op_packaging|ਪੈਕਿੰਗ
+op_consulting|ਸਲਾਹ ਸੇਵਾ
+op_training|ਸਿਖਲਾਈ
+op_finance_insurance|ਫਾਇਨੈਂਸ ਅਤੇ ਬੀਮਾ
+op_live_broilers|ਜਿਊਂਦੇ ਬ੍ਰਾਇਲਰ
+op_chicken_parts|ਚਿਕਨ ਪਾਰਟਸ
+op_day_old_chicks|ਇੱਕ ਦਿਨ ਦੇ ਚੂਚੇ
+op_feed|ਫੀਡ
+op_vaccines_medicines|ਟੀਕੇ ਅਤੇ ਦਵਾਈਆਂ
+op_equipment|ਉਪਕਰਣ
+op_immediate|ਤੁਰੰਤ
+op_within_1_month|1 ਮਹੀਨੇ ਦੇ ਅੰਦਰ
+op_1_to_3_months|1 ਤੋਂ 3 ਮਹੀਨੇ
+op_3_months|3+ ਮਹੀਨੇ
+op_regular_ongoing|ਨਿਯਮਤ / ਲਗਾਤਾਰ
+op_other_not_sure|ਹੋਰ / ਪਤਾ ਨਹੀਂ
+op_e_g_20_tons_5_containers|ਜਿਵੇਂ 20 ਟਨ / 5 ਕੰਟੇਨਰ
+op_e_g_halal_haccp_health_certificate|ਜਿਵੇਂ ਹਲਾਲ, HACCP, ਹੈਲਥ ਸਰਟੀਫਿਕੇਟ
+op_specifications_packaging_payment_terms|ਸਪੈਸੀਫਿਕੇਸ਼ਨ, ਪੈਕਿੰਗ, ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ
+op_country_code|+ਦੇਸ਼ ਕੋਡ
+op_e_g_5000_kg_50_000_eggs|ਜਿਵੇਂ 5000 kg / 50,000 ਆਂਡੇ
+op_optional|ਵਿਕਲਪਿਕ
+op_specifications_delivery_payment_terms|ਸਪੈਸੀਫਿਕੇਸ਼ਨ, ਡਿਲੀਵਰੀ, ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ
+op_e_g_sunrise_hatchery|ਜਿਵੇਂ ਸਨਰਾਈਜ਼ ਹੈਚਰੀ
+op_e_g_maharashtra|ਜਿਵੇਂ ਪੰਜਾਬ
+op_e_g_pune|ਜਿਵੇਂ ਲੁਧਿਆਣਾ
+op_e_g_hindi_marathi|ਜਿਵੇਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ
+op_e_g_haccp_halal_iso_22000|ਜਿਵੇਂ HACCP, ਹਲਾਲ, ISO 22000

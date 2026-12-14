@@ -1,0 +1,73 @@
+op_broiler_farming_course|బ్రాయిలర్ పెంపకం కోర్సు
+op_layer_farming_course|లేయర్ పెంపకం కోర్సు
+op_desi_country_chicken_course|నాటు కోడి కోర్సు
+op_hatchery_breeding_course|హ్యాచరీ మరియు బ్రీడింగ్ కోర్సు
+op_feed_health_course|దాణా మరియు ఆరోగ్య కోర్సు
+op_poultry_business_course|పౌల్ట్రీ బిజినెస్ కోర్సు
+op_other|ఇతర
+op_broiler_chicks|బ్రాయిలర్ పిల్లలు
+op_layer_chicks|లేయర్ పిల్లలు
+op_breeder_parent_stock|బ్రీడర్ / పేరెంట్ స్టాక్
+op_hatching_eggs|పొదిగే గుడ్లు
+op_broiler_farm|బ్రాయిలర్ ఫారం
+op_layer_farm|లేయర్ ఫారం
+op_breeder_farm|బ్రీడర్ ఫారం
+op_contract_farming|కాంట్రాక్ట్ ఫార్మింగ్
+op_broiler_feed|బ్రాయిలర్ దాణా
+op_layer_feed|లేయర్ దాణా
+op_feed_ingredients|దాణా ముడిసరుకులు
+op_premix_additives|ప్రీమిక్స్ మరియు అడిటివ్స్
+op_dressed_chicken|డ్రెస్డ్ చికెన్
+op_frozen_chicken|ఫ్రోజెన్ చికెన్
+op_processed_value_added|ప్రాసెస్డ్ / విలువ ఆధారిత
+op_slaughterhouse|కబేళా
+op_meat_exporter|మాంసం ఎగుమతిదారు
+op_table_eggs|టేబుల్ గుడ్లు
+op_egg_products|గుడ్డు ఉత్పత్తులు
+op_egg_exporter|గుడ్డు ఎగుమతిదారు
+op_egg_trays_packaging|గుడ్డు ట్రేలు మరియు ప్యాకింగ్
+op_cages_housing|పంజరాలు మరియు షెడ్లు
+op_feeders_drinkers|ఫీడర్లు మరియు డ్రింకర్లు
+op_incubators_hatchery_equipment|ఇంక్యుబేటర్లు మరియు హ్యాచరీ పరికరాలు
+op_climate_control|ఉష్ణోగ్రత నియంత్రణ
+op_software|సాఫ్ట్‌వేర్
+op_vaccines|టీకాలు
+op_medicines|మందులు
+op_diagnostics|పరీక్షలు (డయాగ్నస్టిక్స్)
+op_veterinarian_consultant|పశువైద్యుడు / సలహాదారు
+op_biosecurity|జీవ భద్రత
+op_live_bird_trader|బతికున్న కోళ్ల వ్యాపారి
+op_meat_trader|మాంసం వ్యాపారి
+op_egg_trader|గుడ్ల వ్యాపారి
+op_import_export_trader|దిగుమతి / ఎగుమతి వ్యాపారి
+op_retail_shop|రిటైల్ షాపు
+op_cold_chain|కోల్డ్ చైన్
+op_transport|రవాణా
+op_packaging|ప్యాకింగ్
+op_consulting|సలహా సేవలు
+op_training|శిక్షణ
+op_finance_insurance|ఫైనాన్స్ మరియు బీమా
+op_live_broilers|బతికున్న బ్రాయిలర్లు
+op_chicken_parts|చికెన్ పార్ట్స్
+op_day_old_chicks|ఒక రోజు పిల్లలు
+op_feed|దాణా
+op_vaccines_medicines|టీకాలు మరియు మందులు
+op_equipment|పరికరాలు
+op_immediate|వెంటనే
+op_within_1_month|1 నెలలోపు
+op_1_to_3_months|1 నుంచి 3 నెలలు
+op_3_months|3+ నెలలు
+op_regular_ongoing|రెగ్యులర్ / నిరంతరం
+op_other_not_sure|ఇతర / తెలియదు
+op_e_g_20_tons_5_containers|ఉదా. 20 టన్నులు / 5 కంటైనర్లు
+op_e_g_halal_haccp_health_certificate|ఉదా. హలాల్, HACCP, హెల్త్ సర్టిఫికేట్
+op_specifications_packaging_payment_terms|స్పెసిఫికేషన్లు, ప్యాకింగ్, చెల్లింపు నిబంధనలు
+op_country_code|+దేశ కోడ్
+op_e_g_5000_kg_50_000_eggs|ఉదా. 5000 kg / 50,000 గుడ్లు
+op_optional|ఐచ్ఛికం
+op_specifications_delivery_payment_terms|స్పెసిఫికేషన్లు, డెలివరీ, చెల్లింపు నిబంధనలు
+op_e_g_sunrise_hatchery|ఉదా. సన్‌రైజ్ హ్యాచరీ
+op_e_g_maharashtra|ఉదా. తెలంగాణ
+op_e_g_pune|ఉదా. హైదరాబాద్
+op_e_g_hindi_marathi|ఉదా. తెలుగు, హిందీ
+op_e_g_haccp_halal_iso_22000|ఉదా. HACCP, హలాల్, ISO 22000

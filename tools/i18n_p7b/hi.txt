@@ -1,0 +1,73 @@
+op_broiler_farming_course|ब्रॉयलर पालन कोर्स
+op_layer_farming_course|लेयर पालन कोर्स
+op_desi_country_chicken_course|देसी मुर्गी कोर्स
+op_hatchery_breeding_course|हैचरी और ब्रीडिंग कोर्स
+op_feed_health_course|फ़ीड और स्वास्थ्य कोर्स
+op_poultry_business_course|पोल्ट्री बिज़नेस कोर्स
+op_other|अन्य
+op_broiler_chicks|ब्रॉयलर चूज़े
+op_layer_chicks|लेयर चूज़े
+op_breeder_parent_stock|ब्रीडर / पैरेंट स्टॉक
+op_hatching_eggs|हैचिंग अंडे
+op_broiler_farm|ब्रॉयलर फ़ार्म
+op_layer_farm|लेयर फ़ार्म
+op_breeder_farm|ब्रीडर फ़ार्म
+op_contract_farming|कॉन्ट्रैक्ट फ़ार्मिंग
+op_broiler_feed|ब्रॉयलर फ़ीड
+op_layer_feed|लेयर फ़ीड
+op_feed_ingredients|फ़ीड सामग्री
+op_premix_additives|प्रीमिक्स और एडिटिव
+op_dressed_chicken|ड्रेस्ड चिकन
+op_frozen_chicken|फ़्रोज़न चिकन
+op_processed_value_added|प्रोसेस्ड / वैल्यू-ऐडेड
+op_slaughterhouse|कत्लख़ाना
+op_meat_exporter|मीट निर्यातक
+op_table_eggs|टेबल अंडे
+op_egg_products|अंडा उत्पाद
+op_egg_exporter|अंडा निर्यातक
+op_egg_trays_packaging|अंडा ट्रे और पैकिंग
+op_cages_housing|पिंजरे और शेड
+op_feeders_drinkers|फ़ीडर और ड्रिंकर
+op_incubators_hatchery_equipment|इनक्यूबेटर और हैचरी उपकरण
+op_climate_control|तापमान नियंत्रण
+op_software|सॉफ़्टवेयर
+op_vaccines|टीके
+op_medicines|दवाइयाँ
+op_diagnostics|जाँच (डायग्नोस्टिक्स)
+op_veterinarian_consultant|पशु चिकित्सक / सलाहकार
+op_biosecurity|बायोसिक्योरिटी
+op_live_bird_trader|ज़िंदा पक्षी व्यापारी
+op_meat_trader|मीट व्यापारी
+op_egg_trader|अंडा व्यापारी
+op_import_export_trader|आयात / निर्यात व्यापारी
+op_retail_shop|खुदरा दुकान
+op_cold_chain|कोल्ड चेन
+op_transport|ट्रांसपोर्ट
+op_packaging|पैकिंग
+op_consulting|परामर्श
+op_training|प्रशिक्षण
+op_finance_insurance|फ़ाइनेंस और बीमा
+op_live_broilers|ज़िंदा ब्रॉयलर
+op_chicken_parts|चिकन पार्ट्स
+op_day_old_chicks|एक दिन के चूज़े
+op_feed|फ़ीड
+op_vaccines_medicines|टीके और दवाइयाँ
+op_equipment|उपकरण
+op_immediate|तुरंत
+op_within_1_month|1 महीने के अंदर
+op_1_to_3_months|1 से 3 महीने
+op_3_months|3+ महीने
+op_regular_ongoing|नियमित / लगातार
+op_other_not_sure|अन्य / पता नहीं
+op_e_g_20_tons_5_containers|जैसे 20 टन / 5 कंटेनर
+op_e_g_halal_haccp_health_certificate|जैसे हलाल, HACCP, हेल्थ सर्टिफ़िकेट
+op_specifications_packaging_payment_terms|स्पेसिफ़िकेशन, पैकिंग, पेमेंट की शर्तें
+op_country_code|+देश का कोड
+op_e_g_5000_kg_50_000_eggs|जैसे 5000 kg / 50,000 अंडे
+op_optional|वैकल्पिक
+op_specifications_delivery_payment_terms|स्पेसिफ़िकेशन, डिलीवरी, पेमेंट की शर्तें
+op_e_g_sunrise_hatchery|जैसे सनराइज़ हैचरी
+op_e_g_maharashtra|जैसे महाराष्ट्र
+op_e_g_pune|जैसे पुणे
+op_e_g_hindi_marathi|जैसे हिंदी, मराठी
+op_e_g_haccp_halal_iso_22000|जैसे HACCP, हलाल, ISO 22000

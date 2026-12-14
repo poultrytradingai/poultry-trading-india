@@ -1,4 +1,5 @@
 import { PT_HEAD, PT_HEADER, PT_FOOTER } from './partials.js';
+import { LK } from './labelkeys.js';
 const FORMS = ['directory', 'importexport', 'localtrade', 'contact'];
 const JSON_HDR = { 'Content-Type': 'application/json' };
 const SITE = 'https://poultrytrading.com';
@@ -101,6 +102,7 @@ async function handleListing(slug, env, ctx) {
   const title = `${listing.name} – ${listing.subCategory} in ${listing.country} | PoultryTrading`;
   const desc = `${listing.name} is listed in the PoultryTrading directory: ${listing.category} (${listing.subCategory}) in ${listing.country}.`;
   const badge = listing.verified ? '<span class="d-bdg v">✓ <span data-t="d_bdg_verified">Verified</span></span>' : '<span class="d-bdg u" data-t="d_bdg_unverified">Unverified</span>';
+  const lab = v => LK[v] ? `<span data-t="${LK[v]}">${esc(v)}</span>` : esc(v);
   const trainer = /^trainer/i.test(String(listing.category || ''));
   const catKey = String(listing.category || '').split(/[ &]/)[0].toLowerCase();
   const ld = listing.verified ? JSON.stringify({
@@ -110,8 +112,8 @@ async function handleListing(slug, env, ctx) {
 
   const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 9.5c.3 2.6 2.3 4.6 5 5l1.2-1.3-1.8-1-1 .9c-.9-.4-1.6-1.1-2-2l.9-1-1-1.8z"/></svg>';
   const body = `<section class="l-top"><div class="d-wrap">
-<p class="l-crumb"><a href="/directory/" data-t="nav_directory">Directory</a> &rsaquo; <a href="/directory/?cat=${encodeURIComponent(catKey)}">${esc(listing.category)}</a></p>
-<div class="l-head"><span class="d-av" aria-hidden="true">${esc(String(listing.name || '?').trim().charAt(0))}</span><div><h1>${esc(listing.name)}</h1><p class="d-meta">${esc(listing.subCategory)} &middot; ${esc(listing.country)} ${trainer ? '<span class="d-bdg t" data-t="d_bdg_trainer">Trainer</span>' : ''}${badge}</p></div></div>
+<p class="l-crumb"><a href="/directory/" data-t="nav_directory">Directory</a> &rsaquo; <a href="/directory/?cat=${encodeURIComponent(catKey)}">${lab(listing.category)}</a></p>
+<div class="l-head"><span class="d-av" aria-hidden="true">${esc(String(listing.name || '?').trim().charAt(0))}</span><div><h1>${esc(listing.name)}</h1><p class="d-meta">${lab(listing.subCategory)} &middot; ${lab(listing.country)} ${trainer ? '<span class="d-bdg t" data-t="d_bdg_trainer">Trainer</span>' : ''}${badge}</p></div></div>
 </div></section>
 <div class="d-wrap"><div class="l-body">
 <div class="l-card" data-unlock-box><h2 data-t="l_contact_h">Contact details</h2>

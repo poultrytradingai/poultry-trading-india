@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 STR = {}  # key -> (hinglish, en, hi)
 GTM = 'GTM-5F4P8CHG'
 SITE = 'https://poultrytrading.com'
-CSS_V = 2
+CSS_V = 3
 
 
 def t(key, tri, tag='span', attrs=''):
@@ -299,6 +299,7 @@ def product_page(k):
 <div class="p-wrap">{tabs(k)}</div>
 <div class="p-wrap p-hero-in">
 <div class="p-hero-txt">
+<img class="p-hero-logo" src="/assets/logos/{p["slug"]}.webp{"" if p["slug"] == "poultry-trader-flow" else "?v=2"}" alt="" width="{154 if p["slug"] == "poultry-trader-flow" else 144}" height="64">
 <p class="p-status"><i></i>{t(k + "_status", p["status"])}</p>
 <h1>{p["name"]}</h1>
 {t(k + "_sub", p["sub"], "p", 'class="p-sub"')}
@@ -392,7 +393,7 @@ def index_page():
         ls = f' data-ls="{p["langs"]}"' if p.get('langs') else ''
         cards += f'''<a class="p-app" href="/software/{p["slug"]}/">
 <span class="p-app-img{' phone' if p['kind'] == 'phone' else ''}"><img src="{p["hero"]}"{ls} alt="" loading="lazy"></span>
-<span class="p-app-txt"><img class="p-logo" src="/assets/logos/{p["slug"]}.webp" alt="{p["name"]}" width="154" height="64">
+<span class="p-app-txt"><img class="p-logo" src="/assets/logos/{p["slug"]}.webp{"" if p["slug"] == "poultry-trader-flow" else "?v=2"}" alt="{p["name"]}" width="{154 if p["slug"] == "poultry-trader-flow" else 144}" height="64">
 {t(f"swi_{k}_who", a, "strong")}{t(f"swi_{k}_what", b)}{t(f"swi_{k}_tag", c, "span", 'class="p-tag"')}
 <span class="p-from">₹{low["price"]} <s>₹{low["mrp"]}</s> {t("h_from", ("se shuru", "onwards", "से शुरू"))}</span>
 <span class="p-more">{t("h_see", ("Dekho", "See", "देखें"))} →</span></span>

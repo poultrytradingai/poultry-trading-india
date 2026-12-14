@@ -1,0 +1,73 @@
+op_broiler_farming_course|دورة تربية الدجاج اللاحم
+op_layer_farming_course|دورة تربية الدجاج البياض
+op_desi_country_chicken_course|دورة الدجاج البلدي
+op_hatchery_breeding_course|دورة المفقس والتربية
+op_feed_health_course|دورة الأعلاف والصحة
+op_poultry_business_course|دورة تجارة الدواجن
+op_other|أخرى
+op_broiler_chicks|كتاكيت لاحم
+op_layer_chicks|كتاكيت بياض
+op_breeder_parent_stock|أمهات / قطيع الآباء
+op_hatching_eggs|بيض تفريخ
+op_broiler_farm|مزرعة دجاج لاحم
+op_layer_farm|مزرعة دجاج بياض
+op_breeder_farm|مزرعة أمهات
+op_contract_farming|تربية بالتعاقد
+op_broiler_feed|علف لاحم
+op_layer_feed|علف بياض
+op_feed_ingredients|مكونات الأعلاف
+op_premix_additives|بريمكس وإضافات
+op_dressed_chicken|دجاج منظف
+op_frozen_chicken|دجاج مجمد
+op_processed_value_added|مصنّع / ذو قيمة مضافة
+op_slaughterhouse|مسلخ
+op_meat_exporter|مصدّر لحوم
+op_table_eggs|بيض المائدة
+op_egg_products|منتجات البيض
+op_egg_exporter|مصدّر بيض
+op_egg_trays_packaging|أطباق البيض والتغليف
+op_cages_housing|أقفاص وحظائر
+op_feeders_drinkers|معالف ومشارب
+op_incubators_hatchery_equipment|حاضنات ومعدات المفقس
+op_climate_control|التحكم في المناخ
+op_software|برمجيات
+op_vaccines|لقاحات
+op_medicines|أدوية
+op_diagnostics|التشخيص
+op_veterinarian_consultant|طبيب بيطري / مستشار
+op_biosecurity|الأمن الحيوي
+op_live_bird_trader|تاجر طيور حية
+op_meat_trader|تاجر لحوم
+op_egg_trader|تاجر بيض
+op_import_export_trader|تاجر استيراد / تصدير
+op_retail_shop|متجر تجزئة
+op_cold_chain|سلسلة التبريد
+op_transport|النقل
+op_packaging|التغليف
+op_consulting|الاستشارات
+op_training|التدريب
+op_finance_insurance|التمويل والتأمين
+op_live_broilers|دجاج لاحم حي
+op_chicken_parts|قطع الدجاج
+op_day_old_chicks|كتاكيت عمر يوم
+op_feed|أعلاف
+op_vaccines_medicines|لقاحات وأدوية
+op_equipment|معدات
+op_immediate|فوراً
+op_within_1_month|خلال شهر
+op_1_to_3_months|من 1 إلى 3 أشهر
+op_3_months|أكثر من 3 أشهر
+op_regular_ongoing|منتظم / مستمر
+op_other_not_sure|أخرى / غير متأكد
+op_e_g_20_tons_5_containers|مثلاً 20 طناً / 5 حاويات
+op_e_g_halal_haccp_health_certificate|مثلاً حلال، HACCP، شهادة صحية
+op_specifications_packaging_payment_terms|المواصفات، التغليف، شروط الدفع
+op_country_code|+رمز الدولة
+op_e_g_5000_kg_50_000_eggs|مثلاً 5000 كجم / 50,000 بيضة
+op_optional|اختياري
+op_specifications_delivery_payment_terms|المواصفات، التسليم، شروط الدفع
+op_e_g_sunrise_hatchery|مثلاً مفقس الشروق
+op_e_g_maharashtra|مثلاً دبي
+op_e_g_pune|مثلاً جدة
+op_e_g_hindi_marathi|مثلاً العربية، الإنجليزية
+op_e_g_haccp_halal_iso_22000|مثلاً HACCP، حلال، ISO 22000

@@ -33,6 +33,7 @@ img{max-width:100%;height:auto}
 .p-hero-txt{flex:1 1 460px;min-width:0}
 .p-status{margin:0 0 16px;display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--pt-line-dark);border-radius:999px;font-size:14px;color:#c3cbda}
 .p-status i{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.p-hero-logo{display:block;height:64px;width:auto;border-radius:12px;margin-bottom:18px}
 .p-hero h1{font-size:clamp(36px,5.4vw,56px);color:#fff}
 .p-sub{margin:16px 0 28px;font-size:clamp(17px,2vw,20px);color:#b6c0d4;max-width:560px}
 .p-ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -134,7 +135,7 @@ img{max-width:100%;height:auto}
 .p-app-img.phone{display:flex;justify-content:center;padding-top:18px}
 .p-app-img.phone img{width:170px;height:auto;object-fit:initial;border-radius:12px 12px 0 0}
 .p-app-txt{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.p-logo{height:56px;width:auto;align-self:flex-start;margin-bottom:6px}
+.p-logo{height:56px;width:auto;border-radius:12px;align-self:flex-start;margin-bottom:6px}
 .p-app strong{font-size:19px}
 .p-app-txt>span{color:var(--pt-text-2)}
 .p-tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E6ECF6;color:var(--pt-navy)!important}
