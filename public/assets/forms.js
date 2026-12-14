@@ -2,19 +2,37 @@
   var form = document.getElementById('mainForm');
   if (!form) return;
   var msg = document.getElementById('msg');
+  function T(k, f) { var e = document.querySelector('#pt-fm [data-k="' + k + '"]'); return (e && e.textContent) || f; }
   var btn = document.getElementById('submitBtn');
 
-  // Dependent category -> sub-category (directory form only)
+  // Dependent category -> sub-category (directory form only).
+  // Category is a <select id="category"> or a set of radio chips name="category".
   var cat = document.getElementById('category');
   var sub = document.getElementById('subCategory');
-  if (cat && sub && window.CATS) {
-    sub.innerHTML = '<option value="">Select category first</option>';
-    cat.addEventListener('change', function () {
-      var list = window.CATS[cat.value] || [];
-      sub.innerHTML = '<option value="">Select</option>' + list.map(function (s) {
-        return '<option>' + s + '</option>';
-      }).join('');
-    });
+  var radios = form.querySelectorAll('input[type=radio][name=category]');
+  var trainerBox = document.getElementById('trainerBox');
+  var isTrainer = function (v) { return /^trainer/i.test(v || ''); };
+  function catValue() {
+    if (cat) return cat.value;
+    var r = form.querySelector('input[type=radio][name=category]:checked');
+    return r ? r.value : '';
+  }
+  function fillSub() {
+    var v = catValue(), list = (window.CATS && window.CATS[v]) || [];
+    var pick = sub.querySelector('option[value=""]');
+    var sel = document.querySelector('#country option[value=""]');
+    if (pick && !fillSub.hint) fillSub.hint = pick.outerHTML;
+    var first = !v && fillSub.hint ? fillSub.hint : '<option value="">' + (sel ? sel.textContent : 'Select') + '</option>';
+    sub.innerHTML = first + list.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+    if (trainerBox) trainerBox.hidden = !isTrainer(v);
+  }
+  if (sub && window.CATS) {
+    if (cat) { sub.innerHTML = '<option value="">Select category first</option>'; cat.addEventListener('change', fillSub); }
+    if (radios.length) {
+      Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', function () { document.getElementById('catChips').classList.remove('bad'); fillSub(); }); });
+      var want = new URLSearchParams(location.search).get('type');
+      if (want) Array.prototype.forEach.call(radios, function (r) { if (r.value.toLowerCase().indexOf(want.toLowerCase()) === 0) { r.checked = true; fillSub(); } });
+    }
   }
 
   function setMsg(text, isErr) {
@@ -29,19 +47,34 @@
     var bad = null;
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name || !el.required) return;
+      if (el.type === 'radio') {
+        var picked = !!form.querySelector('input[type=radio][name="' + el.name + '"]:checked');
+        var box = el.closest('.chips'); if (box) box.classList.toggle('bad', !picked);
+        if (!picked && !bad) bad = el;
+        return;
+      }
       var ok = el.value && el.value.trim() && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
       el.classList.toggle('bad', !ok);
       if (!ok && !bad) bad = el;
     });
-    if (bad) { bad.focus(); setMsg('Please fill the highlighted fields.', true); return; }
+    if (bad) { bad.focus(); setMsg(T('fill', 'Please fill the highlighted fields.'), true); return; }
 
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = typeof v === 'string' ? v.trim() : v; });
     data.form = form.getAttribute('data-form');
+    // Trainer details ride in existing columns so the listings sheet needs no new ones.
+    if (data.form === 'directory') {
+      if (isTrainer(data.category)) {
+        var t = ['Mode: ' + (data.trainerMode || ''), data.trainerLanguage ? 'Language: ' + data.trainerLanguage : '', data.courseLink ? 'Course link: ' + data.courseLink : ''].filter(Boolean).join(' | ');
+        data.productsServices = t + (data.productsServices ? ' || ' + data.productsServices : '');
+        if (!data.website && data.courseLink) data.website = data.courseLink;
+      }
+      delete data.trainerMode; delete data.trainerLanguage; delete data.courseLink;
+    }
 
     btn.disabled = true;
     var label = btn.textContent;
-    btn.textContent = 'Sending...';
+    btn.textContent = T('sending', 'Sending...');
 
     fetch('/api/submit', {
       method: 'POST',
@@ -57,17 +90,17 @@
           window.dataLayer.push({ event: 'form_submit', form_name: data.form });
         } else {
           var m = {
-            rate_limited: 'Too many submissions. Please try again later.',
-            captcha_failed: 'Captcha failed. Please try again.',
-            captcha_missing: 'Please complete the captcha.'
-          }[res.error] || 'Something went wrong. Please try again.';
+            rate_limited: T('rate', 'Too many submissions. Please try again later.'),
+            captcha_failed: T('cfail', 'Captcha failed. Please try again.'),
+            captcha_missing: T('cmiss', 'Please complete the captcha.')
+          }[res.error] || T('err', 'Something went wrong. Please try again.');
           setMsg(m, true);
           if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
           btn.disabled = false; btn.textContent = label;
         }
       })
       .catch(function () {
-        setMsg('Network error. Please try again.', true);
+        setMsg(T('net', 'Network error. Please try again.'), true);
         btn.disabled = false; btn.textContent = label;
       });
   });

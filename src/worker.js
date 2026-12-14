@@ -1,3 +1,4 @@
+import { PT_HEAD, PT_HEADER, PT_FOOTER } from './partials.js';
 const FORMS = ['directory', 'importexport', 'localtrade', 'contact'];
 const JSON_HDR = { 'Content-Type': 'application/json' };
 const SITE = 'https://poultrytrading.com';
@@ -68,8 +69,6 @@ async function handleFeed(request, env, ctx) {
 }
 
 /* ---------- listing detail page: /directory/<slug> ---------- */
-const NAV = '<nav><div class="nav-inner"><a class="brand" href="/">PoultryTrading<span>Poultry industry platform</span></a><div class="links"><a href="/software/">Software</a><a href="/directory/">Directory</a><a href="/leads/">Enquiries</a><a href="/list-your-business/">List free</a><a href="/contact/">Contact</a></div></div></nav>';
-const FOOT = '<footer>&copy; PoultryTrading.com &middot; <a href="/">Home</a> &middot; <a href="/directory/">Directory</a> &middot; <a href="/leads/">Enquiries</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/grievance/">Grievance</a></footer>';
 
 function shell({ title, desc, canonical, robots, body, ld }) {
   return `<!DOCTYPE html><html lang="en"><head>
@@ -77,10 +76,9 @@ function shell({ title, desc, canonical, robots, body, ld }) {
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canonical)}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/forms.css"><link rel="stylesheet" href="/assets/browse.css">${ld ? '<script type="application/ld+json">' + ld + '</script>' : ''}
+${PT_HEAD}<link rel="stylesheet" href="/assets/directory.css?v=2">${ld ? '<script type="application/ld+json">' + ld + '</script>' : ''}
 </head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-${NAV}<main class="wrap">${body}</main>${FOOT}</body></html>`;
+${PT_HEADER}<main id="main">${body}</main>${PT_FOOTER}</body></html>`;
 }
 
 async function handleListing(slug, env, ctx) {
@@ -94,7 +92,7 @@ async function handleListing(slug, env, ctx) {
     const html = shell({
       title: 'Listing not found | PoultryTrading', desc: 'This listing was not found.',
       canonical: SITE + '/directory/', robots: 'noindex, follow',
-      body: '<h1>Listing not found</h1><p class="intro">This business is not in the directory (or was removed).</p><a class="cta" href="/directory/">Browse the directory</a>'
+      body: '<section class="l-top"><div class="d-wrap"><h1 style="color:#fff" data-t="l_nf_h1">Listing not found</h1><p class="d-meta" style="color:#b6c0d4" data-t="l_nf_p">This business is not in the directory, or it was removed.</p></div></section><div class="d-wrap" style="padding-top:24px"><a class="d-btn or" href="/directory/" data-t="l_browse">Browse the directory</a></div>'
     });
     return new Response(html, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
@@ -102,19 +100,25 @@ async function handleListing(slug, env, ctx) {
   const canonical = SITE + '/directory/' + listing.slug;
   const title = `${listing.name} – ${listing.subCategory} in ${listing.country} | PoultryTrading`;
   const desc = `${listing.name} is listed in the PoultryTrading directory: ${listing.category} (${listing.subCategory}) in ${listing.country}.`;
-  const badge = listing.verified ? '<span class="bdg b-ver">Verified</span>' : '<span class="bdg b-unv">Unverified</span>';
+  const badge = listing.verified ? '<span class="d-bdg v">✓ <span data-t="d_bdg_verified">Verified</span></span>' : '<span class="d-bdg u" data-t="d_bdg_unverified">Unverified</span>';
+  const trainer = /^trainer/i.test(String(listing.category || ''));
+  const catKey = String(listing.category || '').split(/[ &]/)[0].toLowerCase();
   const ld = listing.verified ? JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Organization',
     name: listing.name, url: canonical, address: { '@type': 'PostalAddress', addressCountry: listing.country }
   }).replace(/</g, '\\u003c') : '';
 
-  const body = `<p class="meta"><a href="/directory/">Directory</a> &rsaquo; ${esc(listing.category)}</p>
-<h1>${esc(listing.name)} ${badge}</h1>
-<p class="meta">${esc(listing.category)} &rsaquo; ${esc(listing.subCategory)} &middot; ${esc(listing.country)}</p>
-<div class="lockbox" data-unlock-box><h2>Contact details</h2>
-<p>Contact details are shown to verified members only. Sign in free with Google to view.</p>
-<button class="unlock" data-unlock="listing" data-id="${esc(listing.id)}" style="max-width:260px">Unlock contact</button></div>
-<p class="note">Is this your business? <a href="/list-your-business/">Add or update your listing free</a>.</p>
+  const WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 9.5c.3 2.6 2.3 4.6 5 5l1.2-1.3-1.8-1-1 .9c-.9-.4-1.6-1.1-2-2l.9-1-1-1.8z"/></svg>';
+  const body = `<section class="l-top"><div class="d-wrap">
+<p class="l-crumb"><a href="/directory/" data-t="nav_directory">Directory</a> &rsaquo; <a href="/directory/?cat=${encodeURIComponent(catKey)}">${esc(listing.category)}</a></p>
+<div class="l-head"><span class="d-av" aria-hidden="true">${esc(String(listing.name || '?').trim().charAt(0))}</span><div><h1>${esc(listing.name)}</h1><p class="d-meta">${esc(listing.subCategory)} &middot; ${esc(listing.country)} ${trainer ? '<span class="d-bdg t" data-t="d_bdg_trainer">Trainer</span>' : ''}${badge}</p></div></div>
+</div></section>
+<div class="d-wrap"><div class="l-body">
+<div class="l-card" data-unlock-box><h2 data-t="l_contact_h">Contact details</h2>
+<p data-t="l_contact_p">Contact details are shown to signed-in members only. Sign in free with Google to see the phone and WhatsApp number.</p>
+<button class="d-btn${trainer ? ' or' : ''}" data-unlock="listing" data-id="${esc(listing.id)}">${WA}<span data-t="d_contact">See contact</span></button></div>
+<aside class="l-side"><strong data-t="l_own_h">Is this your business?</strong><span data-t="l_own_p">Add or update your listing free — buyers find you directly.</span><a class="d-btn or" href="/list-your-business/" data-t="cta_list_free">List free</a></aside>
+</div></div>
 <script src="/assets/member.js"></script>`;
 
   const html = shell({ title, desc, canonical, robots: listing.verified ? 'index, follow' : 'noindex, follow', body, ld });
@@ -304,6 +308,96 @@ function handleAppLink(url) {
   return Response.redirect(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, 302);
 }
 
+
+/* ---------- languages ----------
+   Hinglish, English and Hindi first; 10 more under "+10". The choice lives in the pt_lang cookie;
+   without one, visitors in India get Hinglish and everyone else English.
+   Pages mark translatable text with data-t="key" (data-t-ph / data-t-aria for attributes);
+   the Worker swaps in public/assets/i18n/<lang>.json before the page leaves, so there is no flash and no JavaScript. */
+const LANGS = ['hinglish', 'en', 'hi', 'mr', 'gu', 'pa', 'bn', 'te', 'ta', 'kn', 'ml', 'ur', 'ar'];
+const MORE_LANGS = LANGS.slice(3);
+const LANG_NAMES = { hinglish: 'Hinglish', en: 'English', hi: 'हिंदी', mr: 'मराठी', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ', bn: 'বাংলা', te: 'తెలుగు', ta: 'தமிழ்', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', ur: 'اردو', ar: 'عربي' };
+const dictCache = new Map();
+
+function pickLang(request) {
+  const m = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)pt_lang=([a-z]+)/);
+  if (m && LANGS.includes(m[1])) return m[1];
+  const country = request.cf && request.cf.country;
+  return !country || country === 'IN' ? 'hinglish' : 'en';
+}
+
+async function loadDict(env, lang) {
+  if (dictCache.has(lang)) return dictCache.get(lang);
+  let d = {};
+  try {
+    const r = await env.ASSETS.fetch(new Request(`${SITE}/assets/i18n/${lang}.json`));
+    if (r.ok) d = await r.json();
+  } catch (e) { /* keep the page's own words */ }
+  dictCache.set(lang, d);
+  return d;
+}
+
+function handleLang(request, url) {
+  const l = url.searchParams.get('l');
+  if (!LANGS.includes(l)) return json({ ok: false, error: 'unknown_language' }, 400);
+  let back = '/';
+  try {
+    const ref = new URL(request.headers.get('Referer') || '');
+    if (ref.host === url.host) back = ref.pathname + ref.search + ref.hash;
+  } catch (e) { /* no referer: go home */ }
+  return new Response(null, { status: 302, headers: {
+    Location: back,
+    'Set-Cookie': `pt_lang=${l}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`,
+    'Cache-Control': 'no-store'
+  } });
+}
+
+async function localize(res, request, env) {
+  const type = res.headers.get('Content-Type') || '';
+  if (!type.includes('text/html')) return res;
+  const lang = pickLang(request);
+  const d = await loadDict(env, lang);
+  const en = lang === 'hinglish' || lang === 'en' ? {} : await loadDict(env, 'en');
+  const word = (k) => (k in d ? d[k] : (k in en ? en[k] : null));
+  const rw = new HTMLRewriter()
+    .on('html', { element(e) {
+      if (d._html_lang) e.setAttribute('lang', d._html_lang);
+      if (d._dir === 'rtl') e.setAttribute('dir', 'rtl'); else e.removeAttribute('dir');
+    } })
+    .on('[data-t]', { element(e) { const v = word(e.getAttribute('data-t')); if (v != null) e.setInnerContent(v); } })
+    .on('[data-t-ph]', { element(e) { const v = word(e.getAttribute('data-t-ph')); if (v != null) e.setAttribute('placeholder', v); } })
+    .on('[data-t-aria]', { element(e) { const v = word(e.getAttribute('data-t-aria')); if (v != null) e.setAttribute('aria-label', v); } })
+    .on('[data-t-alt]', { element(e) { const v = word(e.getAttribute('data-t-alt')); if (v != null) e.setAttribute('alt', v); } })
+    /* screenshots that exist per language: <img data-ls="hi,en,mr" src=".../hinglish/x.webp"> */
+    .on('img[data-ls]', { element(e) {
+      if (!(e.getAttribute('data-ls') || '').split(',').includes(lang)) return;
+      e.setAttribute('src', (e.getAttribute('src') || '').replace('/hinglish/', '/' + lang + '/'));
+    } })
+    .on('.pt-lang a[data-lang]', { element(e) {
+      const keep = (e.getAttribute('class') || '').split(' ').filter((c) => c && c !== 'pt-on');
+      if (e.getAttribute('data-lang') === lang) { keep.push('pt-on'); e.setAttribute('aria-current', 'true'); }
+      else e.removeAttribute('aria-current');
+      if (keep.length) e.setAttribute('class', keep.join(' ')); else e.removeAttribute('class');
+    } })
+    .on('.pt-lang .pt-cur', { element(e) { e.setInnerContent(LANG_NAMES[lang]); } })
+    .on('.pt-lang details', { element(e) { if (MORE_LANGS.includes(lang)) e.setAttribute('class', 'pt-on'); } });
+  const out = rw.transform(res);
+  const headers = new Headers(out.headers);
+  headers.delete('ETag');
+  headers.delete('Content-Length');
+  headers.set('Cache-Control', 'private, no-cache');
+  headers.set('Vary', 'Cookie');
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
+}
+
+/* conditional headers would let the asset server answer 304 with the browser's copy in the old language */
+function freshRequest(request) {
+  const h = new Headers(request.headers);
+  h.delete('If-None-Match');
+  h.delete('If-Modified-Since');
+  return new Request(request, { headers: h });
+}
+
 /* ---------- router ---------- */
 export default {
   async fetch(request, env, ctx) {
@@ -317,10 +411,14 @@ export default {
     if (p === '/api/profile' && request.method === 'POST') return handleProfile(request, env);
     if (p === '/api/unlock' && request.method === 'POST') return handleUnlock(request, env);
     if (p === '/support' || p === '/upgrade') return handleAppLink(url);
+    if (p === '/api/lang' && request.method === 'GET') return handleLang(request, url);
     if (p === '/sitemap.xml') return handleSitemap(env, ctx);
     if (p.startsWith('/directory/') && p !== '/directory/') {
       const slug = decodeURIComponent(p.slice('/directory/'.length)).replace(/\/$/, '');
-      if (/^[a-z0-9-]{1,90}$/.test(slug)) return handleListing(slug, env, ctx);
+      if (/^[a-z0-9-]{1,90}$/.test(slug)) return localize(await handleListing(slug, env, ctx), request, env);
+    }
+    if ((request.method === 'GET' || request.method === 'HEAD') && !/\.[a-z0-9]+$/i.test(p.replace(/\.html$/i, ''))) {
+      return localize(await env.ASSETS.fetch(freshRequest(request)), request, env);
     }
     return env.ASSETS.fetch(request);
   }

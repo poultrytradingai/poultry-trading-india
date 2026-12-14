@@ -1,0 +1,67 @@
+/* List-your-business form (option G). Tokens come from site.css. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--pt-bg);color:var(--pt-text);font:17px/1.5 var(--pt-font)}
+h1,h2,h3{font-family:var(--pt-font-head);margin:0}
+[hidden]{display:none!important}
+.f-wrap{max-width:var(--pt-max);margin:0 auto;padding:0 20px}
+.f-top{background:var(--pt-ink);color:#E8ECF4;padding:40px 0 36px}
+.f-top h1{font-size:clamp(30px,4.4vw,44px);line-height:1.1;color:#fff}
+.f-top p{margin:10px 0 0;font-size:18px;color:#b6c0d4;max-width:680px}
+.f-body{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-top:28px}
+
+form,.success{flex:999 1 560px;min-width:0;background:#fff;border:1px solid var(--pt-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.f-h{font-size:17px;font-weight:700;margin-bottom:12px;padding:0}
+.req{color:var(--pt-orange-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid #c9cfdc;background:#fff;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer}
+.chip input{width:18px;height:18px;accent-color:var(--pt-orange);margin:0}
+.chip:has(input:checked){border-color:var(--pt-orange);background:var(--pt-orange-tint);color:#8a420a}
+.chip.tr{border-style:dashed;border-color:var(--pt-orange)}
+.chip:has(input:focus-visible){outline:3px solid rgba(244,123,32,.5);outline-offset:1px}
+.chips.bad .chip{border-color:#c0392b}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:15px;font-weight:600}
+.f small{font-size:13px;color:var(--pt-text-2);font-weight:400}
+input,select,textarea{font:500 16px var(--pt-font);height:50px;padding:0 14px;border:1px solid #c9cfdc;border-radius:12px;background:#fff;color:var(--pt-text);width:100%}
+textarea{height:auto;padding:12px 14px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(244,123,32,.45);outline-offset:0;border-color:var(--pt-orange)}
+input.bad,select.bad,textarea.bad{border-color:#c0392b;background:#fff7f6}
+
+.trainer{background:var(--pt-orange-tint);border:1px solid #f6c89f;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.trainer .f-h{color:#a2500e;margin:0}
+
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cf-turnstile{min-height:65px}
+.btn{align-self:flex-start;min-height:56px;padding:0 32px;border:0;border-radius:12px;background:var(--pt-orange);color:#fff;font:700 18px var(--pt-font);cursor:pointer}
+.btn:hover{background:var(--pt-orange-dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{font-size:15px;min-height:1.2em;margin:-10px 0 0}
+.msg.err{color:#c0392b;font-weight:600}
+.note{font-size:14px;color:var(--pt-text-2);margin:0}
+.note a{color:var(--pt-navy)}
+.success{align-items:flex-start}
+.success h2{font-size:28px;color:var(--pt-navy)}
+.success p{margin:0;color:var(--pt-text-2)}
+.success a.btn{display:inline-flex;align-items:center;text-decoration:none}
+
+.why{flex:1 1 300px;background:var(--pt-ink);color:#E8ECF4;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.why h2{font-size:24px;color:#fff}
+.why ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.why li{display:flex;flex-direction:column;gap:2px}
+.why li span{color:#b6c0d4;font-size:15px}
+.why a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;text-align:center;line-height:1.3;border:1px solid #3a4865;color:#fff;border-radius:12px;font-weight:600;text-decoration:none}
+.why a:hover{border-color:#fff}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .f-top{padding:28px 0 24px}
+  form,.success{padding:18px}
+  .chip{flex:1 1 calc(50% - 10px);font-size:14px;padding:0 10px}
+  .btn{align-self:stretch}
+}
+.why a.ct-wa{background:#25D366;border-color:#25D366;color:#06301a}
+.why a.ct-wa:hover{background:#1fbd5a}

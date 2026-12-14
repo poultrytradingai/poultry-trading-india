@@ -11,71 +11,136 @@
 <meta property="og:title" content="Poultry Buy and Sell Enquiries – PoultryTrading">
 <meta property="og:description" content="Live import, export and local poultry trade enquiries.">
 <meta property="og:url" content="https://poultrytrading.com/leads/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/forms.css">
-<link rel="stylesheet" href="/assets/browse.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!--pt:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<!--/pt:head-->
+<link rel="stylesheet" href="/assets/directory.css?v=2">
+<link rel="stylesheet" href="/assets/listform.css?v=3">
+<link rel="stylesheet" href="/assets/leads.css?v=1">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5F4P8CHG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<nav><div class="nav-inner">
-<a class="brand" href="/">PoultryTrading<span>Poultry industry platform</span></a>
-<div class="links"><a href="/software/">Software</a><a href="/directory/">Directory</a><a href="/leads/">Enquiries</a><a href="/list-your-business/">List free</a><a href="/contact/">Contact</a></div>
-</div></nav>
-<main class="wrap wide">
-<h1>Poultry Buy and Sell Enquiries</h1>
-<p class="intro">Live import, export and local trade requirements. Contact details are hidden.</p>
-<div class="stats">
-<div class="stat"><b data-s="liveEnquiries">0</b><span>Live enquiries</span></div>
-<div class="stat"><b data-s="newThisWeek">0</b><span>New this week</span></div>
-<div class="stat"><b data-s="countries">0</b><span>Countries</span></div>
-<div class="stat"><b data-s="listings">0</b><span>Listed businesses</span></div>
+<!--pt:header-->
+<a class="pt-skip" href="#main" data-t="skip">Seedha content pe jao</a>
+<header class="pt-hd"><div class="pt-hd-in">
+<a class="pt-logo" href="/" aria-label="Poultry Trading home"><img src="/assets/brand/logo.webp" width="115" height="48" alt="Poultry Trading"></a>
+<nav class="pt-nav" aria-label="Main"><a href="/directory/" data-t="nav_directory">Directory</a><a href="/directory/?cat=trainer" data-t="nav_trainers">Trainers</a><a href="/leads/" data-t="nav_enquiries">Enquiries</a><a href="/software/" data-t="nav_software">Software</a><a class="pt-nav-cta" href="/list-your-business/" data-t="cta_list_free">Free list karo</a></nav>
+<div class="pt-hd-act">
+<div class="pt-lang" role="group" aria-label="Language">
+<a href="/api/lang?l=hinglish" data-lang="hinglish" lang="hi-Latn" class="pt-on" aria-current="true">Hinglish</a><a href="/api/lang?l=en" data-lang="en" lang="en">English</a><a href="/api/lang?l=hi" data-lang="hi" lang="hi">हिंदी</a>
+<details><summary aria-label="Language"><span class="pt-more">+10</span><span class="pt-cur">Hinglish</span>&nbsp;▾</summary><div class="pt-lang-menu">
+<a class="pt-m" href="/api/lang?l=hinglish" data-lang="hinglish" lang="hi-Latn">Hinglish</a><a class="pt-m" href="/api/lang?l=en" data-lang="en" lang="en">English</a><a class="pt-m" href="/api/lang?l=hi" data-lang="hi" lang="hi">हिंदी</a>
+<a href="/api/lang?l=mr" data-lang="mr" lang="mr">मराठी</a><a href="/api/lang?l=gu" data-lang="gu" lang="gu">ગુજરાતી</a><a href="/api/lang?l=pa" data-lang="pa" lang="pa">ਪੰਜਾਬੀ</a><a href="/api/lang?l=bn" data-lang="bn" lang="bn">বাংলা</a><a href="/api/lang?l=te" data-lang="te" lang="te">తెలుగు</a><a href="/api/lang?l=ta" data-lang="ta" lang="ta">தமிழ்</a><a href="/api/lang?l=kn" data-lang="kn" lang="kn">ಕನ್ನಡ</a><a href="/api/lang?l=ml" data-lang="ml" lang="ml">മലയാളം</a><a href="/api/lang?l=ur" data-lang="ur" lang="ur" dir="rtl">اردو</a><a href="/api/lang?l=ar" data-lang="ar" lang="ar" dir="rtl">عربي</a>
+</div></details>
 </div>
-<a class="cta" href="/enquiry/import-export/">Post import / export enquiry</a>
-<a class="cta" href="/enquiry/local-trade/" style="margin-left:8px">Post local enquiry</a>
-<div class="bar"><input id="q" type="search" placeholder="Search product or country" aria-label="Search"></div>
-<div class="chips" id="chips">
-<button class="chip on" data-t="">All</button><button class="chip" data-t="import-export">Import / Export</button><button class="chip" data-t="local">Local</button>
+<a class="pt-btn pt-btn-or" href="/list-your-business/" data-t="cta_list_free">Free list karo</a>
 </div>
-<p class="count" id="count"></p>
-<div class="cards" id="cards"></div>
-<button class="more" id="more" hidden>Load more</button>
+</div></header>
+<!--/pt:header-->
+<main id="main">
+<section class="d-top"><div class="d-wrap">
+<h1 data-t="e_h1">Live enquiries</h1>
+<p class="d-sub" data-t="e_sub">Someone needs something, or has something to sell — reply directly on WhatsApp. Posting is free.</p>
+<nav class="e-tabs" id="tabs" aria-label="Enquiry type">
+<a class="d-chip on" href="/leads/" data-role="" data-t="d_all">All</a>
+<a class="d-chip" href="/leads/?role=buy" data-role="buy" data-t="e_buy">Wanted</a>
+<a class="d-chip" href="/leads/?role=sell" data-role="sell" data-t="e_sell">For sale</a>
+<a class="d-chip tr" href="#mainForm" data-t="e_post_cta">+ Post an enquiry</a>
+</nav>
+</div></section>
+<div class="d-wrap"><div class="e-body">
+<div class="e-list">
+<div class="d-bar">
+<span class="d-count" id="count" aria-live="polite"><span data-t="d_loading">Loading…</span></span>
+<span class="d-tools">
+<label class="d-sort"><span data-t="e_scope">Area</span> <select id="scope"><option value="" data-t="e_scope_all">All</option><option value="local" data-t="e_scope_local">Local</option><option value="import-export" data-t="e_scope_ie">Import / export</option></select></label>
+</span>
+</div>
+<input id="q" type="search" class="e-q" placeholder="Search product or place" aria-label="Search product or place" data-t-ph="e_search_ph" data-t-aria="e_search_ph">
+<div id="cards" class="d-list"></div>
+<button class="d-btn ghost d-more" id="more" type="button" hidden data-t="d_more">Show more</button>
+</div>
+
+<form id="mainForm" data-form="localtrade" novalidate>
+<h2 data-t="e_form_h">Post an enquiry — free</h2>
+<div class="chips seg" role="radiogroup" aria-label="Type">
+<label class="chip"><input type="radio" name="role" value="Buy" required checked><span data-t="e_buy">Wanted</span></label>
+<label class="chip"><input type="radio" name="role" value="Sell" required><span data-t="e_sell">For sale</span></label>
+</div>
+<div class="grid">
+<div class="f"><label for="product"><span data-t="e_what">What?</span> <span class="req">*</span></label><select id="product" name="product" required><option value="" data-t="lf_select">Select</option><option>Live broilers</option><option>Dressed chicken</option><option>Frozen chicken</option><option>Chicken parts</option><option>Table eggs</option><option>Hatching eggs</option><option>Day-old chicks</option><option>Feed</option><option>Feed ingredients</option><option>Vaccines &amp; medicines</option><option>Equipment</option><option>Other</option></select></div>
+<div class="f"><label for="quantity"><span data-t="e_qty">How much?</span> <span class="req">*</span></label><input id="quantity" name="quantity" type="text" maxlength="300" placeholder="e.g. 5,000 birds, 100 bags" data-t-ph="e_qty_ph" required></div>
+<div class="f"><label for="city" data-t="lf_city">City</label><input id="city" name="city" type="text" maxlength="300"></div>
+<div class="f"><label for="state" data-t="lf_state">State / province</label><input id="state" name="state" type="text" maxlength="300"></div>
+<div class="f"><label for="country"><span data-t="lf_country">Country</span> <span class="req">*</span></label><select id="country" name="country" required><option value="" data-t="lf_select">Select</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahrain</option><option>Bangladesh</option><option>Belarus</option><option>Belgium</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Bulgaria</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Chile</option><option>China</option><option>Colombia</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Estonia</option><option>Ethiopia</option><option>Finland</option><option>France</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Guatemala</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option selected>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lithuania</option><option>Luxembourg</option><option>Malaysia</option><option>Maldives</option><option>Mexico</option><option>Moldova</option><option>Mongolia</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Panama</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>South Africa</option><option>South Korea</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tanzania</option><option>Thailand</option><option>Tunisia</option><option>Turkey</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option><option>Other</option></select></div>
+<div class="f"><label for="name"><span data-t="e_name">Your name</span> <span class="req">*</span></label><input id="name" name="name" type="text" maxlength="300" required></div>
+<div class="f"><label for="phone"><span data-t="lf_phone">WhatsApp number (with country code)</span> <span class="req">*</span></label><input id="phone" name="phone" type="tel" maxlength="300" placeholder="+91 98765 43210" required></div>
+<div class="f"><label for="details"><span data-t="e_details">Details</span> <small data-t="lf_optional">(optional)</small></label><textarea id="details" name="details" rows="2" maxlength="2000"></textarea></div>
+</div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGMNWFh2d557FcWL"></div>
+<button type="submit" class="btn" id="submitBtn" data-t="e_submit">Post enquiry</button>
+<div id="msg" class="msg" role="status" aria-live="polite"></div>
+<p class="note" data-t="e_note">Your enquiry shows without your name or number. Only signed-in members can see your contact.</p>
+<p class="e-full"><span data-t="e_ie_q">Import or export?</span> <a href="/enquiry/import-export/" data-t="e_ie_link">Use the full import / export form →</a></p>
+</form>
+<div id="success" class="success" hidden><h2 data-t="lf_ok_h">Thank you!</h2><p data-t="e_ok_p">Your enquiry is posted. It appears on this board within a few minutes.</p><a class="btn" href="/leads/" data-t="e_ok_btn">See enquiries</a></div>
+</div></div>
+<template id="tx"><i data-k="results" data-t="e_results">live enquiries</i><i data-k="buy" data-t="e_buy">Wanted</i><i data-k="sell" data-t="e_sell">For sale</i><i data-k="local" data-t="e_scope_local">Local</i><i data-k="ie" data-t="e_scope_ie">Import / export</i><i data-k="new" data-t="d_bdg_new">New</i><i data-k="reply" data-t="e_reply">Reply on WhatsApp</i><i data-k="empty" data-t="e_empty">No enquiries here yet. Post the first one — it's free.</i><i data-k="error" data-t="e_error">Could not load enquiries. Please refresh.</i><i data-k="min" data-t="e_min">min ago</i><i data-k="hr" data-t="e_hr">h ago</i><i data-k="day" data-t="e_day">d ago</i></template>
 </main>
-<footer>&copy; PoultryTrading.com &middot; <a href="/">Home</a> &middot; <a href="/directory/">Directory</a> &middot; <a href="/leads/">Enquiries</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/grievance/">Grievance</a></footer>
+<!--pt:footer-->
+<footer class="pt-ft"><div class="pt-ft-in">
+<span>© Poultry Trading India · Mumbai</span>
+<nav aria-label="Footer"><a href="/privacy/" data-t="ft_privacy">Privacy</a><a href="/terms/" data-t="ft_terms">Terms</a><a href="/software-terms/" data-t="ft_software_terms">Software terms</a><a href="/grievance/" data-t="ft_grievance">Grievance</a><a href="/contact/" data-t="ft_contact">Contact</a></nav>
+</div></footer>
+<div id="pt-fm" hidden><span data-k="fill" data-t="fm_fill">Please fill the highlighted fields.</span><span data-k="sending" data-t="fm_sending">Sending...</span><span data-k="rate" data-t="fm_rate">Too many submissions. Please try again later.</span><span data-k="cfail" data-t="fm_cfail">Captcha failed. Please try again.</span><span data-k="cmiss" data-t="fm_cmiss">Please complete the captcha.</span><span data-k="err" data-t="fm_err">Something went wrong. Please try again.</span><span data-k="net" data-t="fm_net">Network error. Please try again.</span></div>
+<!--/pt:footer-->
 <script>
 (function(){
-  var all=[],view=[],shown=0,PAGE=24,type='';
+  var all=[],view=[],shown=0,PAGE=20;
   var $=function(i){return document.getElementById(i)};
+  var T={};$('tx').content.querySelectorAll('i').forEach(function(i){T[i.getAttribute('data-k')]=i.textContent});
+  var WA='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 9.5c.3 2.6 2.3 4.6 5 5l1.2-1.3-1.8-1-1 .9c-.9-.4-1.6-1.1-2-2l.9-1-1-1.8z"/></svg>';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function ago(d){var m=Math.floor((Date.now()-new Date(d).getTime())/6e4);if(m<60)return Math.max(m,1)+' min ago';var h=Math.floor(m/60);if(h<24)return h+' h ago';var dd=Math.floor(h/24);return dd+' day'+(dd===1?'':'s')+' ago'}
-  function countUp(el,to){var n=0,step=Math.max(1,Math.ceil(to/30));var t=setInterval(function(){n+=step;if(n>=to){n=to;clearInterval(t)}el.textContent=n.toLocaleString()},30)}
-  fetch('/api/feed?action=stats').then(function(r){return r.json()}).then(function(s){
-    if(!s.ok)return;
-    document.querySelectorAll('[data-s]').forEach(function(el){countUp(el,Number(s[el.getAttribute('data-s')])||0)});
-  }).catch(function(){});
-  fetch('/api/feed?action=leads').then(function(r){return r.json()}).then(function(d){all=(d&&d.leads)||[];apply()})
-    .catch(function(){$('count').textContent='Could not load enquiries. Please refresh.'});
+  function ago(d){var m=Math.floor((Date.now()-new Date(d).getTime())/6e4);if(!(m>=0))return '';if(m<60)return Math.max(m,1)+' '+T.min;var h=Math.floor(m/60);if(h<24)return h+' '+T.hr;return Math.floor(h/24)+' '+T.day}
+  function side(x){return /^(buy|buyer)$/i.test(String(x.role||'').trim())?'buy':'sell'}
+  var P=new URLSearchParams(location.search),st={role:/^(buy|sell)$/.test(P.get('role')||'')?P.get('role'):'',scope:P.get('scope')||'',q:''};
+  $('scope').value=st.scope;
+  function mark(){document.querySelectorAll('#tabs [data-role]').forEach(function(c){var on=c.getAttribute('data-role')===st.role;c.classList.toggle('on',on);if(on)c.setAttribute('aria-current','page');else c.removeAttribute('aria-current')})}
+  function sync(){var u=new URLSearchParams();if(st.role)u.set('role',st.role);if(st.scope)u.set('scope',st.scope);var s=u.toString();history.replaceState(null,'','/leads/'+(s?'?'+s:''))}
   function apply(){
-    var q=$('q').value.trim().toLowerCase();
-    view=all.filter(function(x){return (!type||x.type===type)&&(!q||(x.product+' '+x.route).toLowerCase().indexOf(q)>-1)});
+    var q=st.q.trim().toLowerCase();
+    view=all.filter(function(x){return (!st.role||side(x)===st.role)&&(!st.scope||x.type===st.scope)&&(!q||[x.product,x.quantity,x.route].join(' ').toLowerCase().indexOf(q)>-1)});
+    view.sort(function(a,b){return new Date(b.date)-new Date(a.date)});
     shown=0;$('cards').innerHTML='';render();
-    $('count').textContent=view.length+' enquir'+(view.length===1?'y':'ies');
+    $('count').innerHTML='<b>'+view.length.toLocaleString()+'</b> '+esc(T.results);
   }
   function render(){
     var week=Date.now()-7*864e5,html='';
     view.slice(shown,shown+PAGE).forEach(function(x){
-      var label=(x.type==='local'?'Local':'Import / Export')+' &middot; '+esc(x.role);
-      var nw=new Date(x.date).getTime()>week?'<span class="bdg b-new">New</span>':'';
-      html+='<div class="card"><div class="row"><span>'+label+nw+'</span><span>'+ago(x.date)+'</span></div><div class="ct">'+esc(x.product)+', '+esc(x.quantity)+'</div><div class="cm">'+esc(x.route)+(x.incoterms?' &middot; '+esc(x.incoterms):'')+'</div><div data-unlock-box><button class="unlock" data-unlock="lead" data-id="'+esc(x.id)+'">Unlock contact</button></div></div>';
+      var s=side(x);
+      var tags='<span class="e-tag '+s+'">'+esc(T[s])+'</span><span class="e-tag">'+esc(x.type==='local'?T.local:T.ie)+'</span>'+(new Date(x.date).getTime()>week?'<span class="d-bdg n">'+esc(T['new'])+'</span>':'');
+      html+='<article class="e-card"><span class="e-info"><span class="e-tags">'+tags+'</span><h3>'+esc(x.product)+(x.quantity?' — '+esc(x.quantity):'')+'</h3><span class="d-meta">'+esc([x.route,x.incoterms,ago(x.date)].filter(Boolean).join(' · '))+'</span></span>'+
+        '<div class="d-act" data-unlock-box><button type="button" class="d-btn" data-unlock="lead" data-id="'+esc(x.id)+'">'+WA+esc(T.reply)+'</button></div></article>';
     });
     $('cards').insertAdjacentHTML('beforeend',html);
     shown+=PAGE;$('more').hidden=shown>=view.length;
-    if(!view.length)$('cards').innerHTML='<div class="empty">No enquiries yet. Be the first to post one.</div>';
+    if(!view.length)$('cards').innerHTML='<div class="d-empty">'+esc(T.empty)+'</div>';
   }
-  $('q').addEventListener('input',apply);$('more').addEventListener('click',render);
-  $('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;type=c.getAttribute('data-t');document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===c)});apply()});
+  fetch('/api/feed?action=leads').then(function(r){return r.json()}).then(function(d){all=(d&&d.leads)||[];apply()})
+    .catch(function(){$('count').textContent=T.error});
+  $('q').addEventListener('input',function(){st.q=this.value;apply()});
+  $('scope').addEventListener('change',function(){st.scope=this.value;sync();apply()});
+  $('more').addEventListener('click',render);
+  $('tabs').addEventListener('click',function(e){var c=e.target.closest('[data-role]');if(!c)return;e.preventDefault();st.role=c.getAttribute('data-role');mark();sync();apply()});
+  if(st.role){var r=document.querySelector('#mainForm input[name=role][value='+(st.role==='buy'?'Buy':'Sell')+']');if(r)r.checked=true}
+  mark();
 })();
 </script>
+<script src="/assets/forms.js?v=3"></script>
 <script src="/assets/member.js"></script>
 </body>
 </html>

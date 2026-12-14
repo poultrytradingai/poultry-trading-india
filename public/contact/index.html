@@ -12,34 +12,75 @@
 <meta property="og:description" content="Contact the PoultryTrading team for support, listing help or partnership enquiries.">
 <meta property="og:url" content="https://poultrytrading.com/contact/">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/forms.css">
+
+
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!--pt:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<!--/pt:head-->
+<link rel="stylesheet" href="/assets/listform.css?v=3">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5F4P8CHG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<nav><div class="nav-inner">
-<a class="brand" href="/">PoultryTrading<span>Poultry industry platform</span></a>
-<div class="links"><a href="/software/">Software</a><a href="/directory/">Directory</a><a href="/leads/">Enquiries</a><a href="/list-your-business/">List free</a><a href="/contact/">Contact</a></div>
-</div></nav>
-<main class="wrap">
-<h1>Contact Us</h1>
-<p class="intro">Questions about listings, enquiries or software? Send us a message.</p>
+<!--pt:header-->
+<a class="pt-skip" href="#main" data-t="skip">Seedha content pe jao</a>
+<header class="pt-hd"><div class="pt-hd-in">
+<a class="pt-logo" href="/" aria-label="Poultry Trading home"><img src="/assets/brand/logo.webp" width="115" height="48" alt="Poultry Trading"></a>
+<nav class="pt-nav" aria-label="Main"><a href="/directory/" data-t="nav_directory">Directory</a><a href="/directory/?cat=trainer" data-t="nav_trainers">Trainers</a><a href="/leads/" data-t="nav_enquiries">Enquiries</a><a href="/software/" data-t="nav_software">Software</a><a class="pt-nav-cta" href="/list-your-business/" data-t="cta_list_free">Free list karo</a></nav>
+<div class="pt-hd-act">
+<div class="pt-lang" role="group" aria-label="Language">
+<a href="/api/lang?l=hinglish" data-lang="hinglish" lang="hi-Latn" class="pt-on" aria-current="true">Hinglish</a><a href="/api/lang?l=en" data-lang="en" lang="en">English</a><a href="/api/lang?l=hi" data-lang="hi" lang="hi">हिंदी</a>
+<details><summary aria-label="Language"><span class="pt-more">+10</span><span class="pt-cur">Hinglish</span>&nbsp;▾</summary><div class="pt-lang-menu">
+<a class="pt-m" href="/api/lang?l=hinglish" data-lang="hinglish" lang="hi-Latn">Hinglish</a><a class="pt-m" href="/api/lang?l=en" data-lang="en" lang="en">English</a><a class="pt-m" href="/api/lang?l=hi" data-lang="hi" lang="hi">हिंदी</a>
+<a href="/api/lang?l=mr" data-lang="mr" lang="mr">मराठी</a><a href="/api/lang?l=gu" data-lang="gu" lang="gu">ગુજરાતી</a><a href="/api/lang?l=pa" data-lang="pa" lang="pa">ਪੰਜਾਬੀ</a><a href="/api/lang?l=bn" data-lang="bn" lang="bn">বাংলা</a><a href="/api/lang?l=te" data-lang="te" lang="te">తెలుగు</a><a href="/api/lang?l=ta" data-lang="ta" lang="ta">தமிழ்</a><a href="/api/lang?l=kn" data-lang="kn" lang="kn">ಕನ್ನಡ</a><a href="/api/lang?l=ml" data-lang="ml" lang="ml">മലയാളം</a><a href="/api/lang?l=ur" data-lang="ur" lang="ur" dir="rtl">اردو</a><a href="/api/lang?l=ar" data-lang="ar" lang="ar" dir="rtl">عربي</a>
+</div></details>
+</div>
+<a class="pt-btn pt-btn-or" href="/list-your-business/" data-t="cta_list_free">Free list karo</a>
+</div>
+</div></header>
+<!--/pt:header-->
+<main id="main">
+<section class="f-top"><div class="f-wrap">
+<h1 data-t="ct_h1">Contact us</h1>
+<p data-t="ct_intro">Questions about a listing, an enquiry or our software? WhatsApp is fastest. Or send a message and we reply by email.</p>
+</div></section>
+<div class="f-wrap"><div class="f-body">
 <form id="mainForm" data-form="contact" novalidate>
 <div class="grid">
-<div class="f"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" type="text" maxlength="300" placeholder="" required></div><div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" maxlength="300" placeholder="" required></div><div class="f full"><label for="message">Message <span class="req">*</span></label><textarea id="message" name="message" rows="4" maxlength="2000" placeholder="How can we help?" required></textarea></div>
+<div class="f"><label for="name"><span data-t="e_name">Your name</span> <span class="req">*</span></label><input id="name" name="name" type="text" maxlength="300" autocomplete="name" required></div>
+<div class="f"><label for="email"><span data-t="lf_email">Email</span> <span class="req">*</span></label><input id="email" name="email" type="email" maxlength="300" autocomplete="email" required></div>
+<div class="f full"><label for="message"><span data-t="ct_msg">Message</span> <span class="req">*</span></label><textarea id="message" name="message" rows="5" maxlength="2000" placeholder="How can we help?" data-t-ph="ct_msg_ph" required></textarea></div>
 </div>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGMNWFh2d557FcWL"></div>
-<button type="submit" class="btn" id="submitBtn">Send message</button>
+<button type="submit" class="btn" id="submitBtn" data-t="ct_send">Send message</button>
 <div id="msg" class="msg" role="status" aria-live="polite"></div>
-<p class="note">Your phone, email and address are never shown publicly.</p>
+<p class="note" data-t="ct_note">Your email is never shown publicly.</p>
 </form>
-<div id="success" class="success" hidden><h2>Thank you</h2><p>Thanks, we have received your message and will reply by email.</p><p><a href="/directory/">Browse the directory</a></p></div>
+<div id="success" class="success" hidden><h2 data-t="lf_ok_h">Thank you!</h2><p data-t="ct_ok_p">We have your message and will reply by email.</p><a class="btn" href="/directory/" data-t="ct_ok_btn">Browse the directory</a></div>
+<aside class="why">
+<h2 data-t="ct_wa_h">Fastest: WhatsApp</h2>
+<ul>
+<li><strong data-t="ct_wa1">Software, trial or plans</strong><span data-t="ct_wa1d">We reply on WhatsApp, usually the same day.</span></li>
+<li><strong data-t="ct_wa2">Listing help</strong><span data-t="ct_wa2d">Add, change or remove your business.</span></li>
+<li><strong data-t="ct_wa3">Complaint or removal</strong><span data-t="ct_wa3d">Use the grievance page. We reply within 24 hours.</span></li>
+</ul>
+<a href="/support?text=Hi%2C%20mujhe%20PoultryTrading%20ke%20baare%20mein%20poochna%20hai" class="ct-wa" data-t="ct_wa_btn">WhatsApp us</a>
+<a href="mailto:poultrytradingai@gmail.com">poultrytradingai@gmail.com</a>
+<a href="/grievance/" data-t="ct_griev">Grievance page</a>
+</aside>
+</div></div>
 </main>
-<footer>&copy; PoultryTrading.com &middot; <a href="/">Home</a> &middot; <a href="/directory/">Directory</a> &middot; <a href="/leads/">Enquiries</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/grievance/">Grievance</a></footer>
+<!--pt:footer-->
+<footer class="pt-ft"><div class="pt-ft-in">
+<span>© Poultry Trading India · Mumbai</span>
+<nav aria-label="Footer"><a href="/privacy/" data-t="ft_privacy">Privacy</a><a href="/terms/" data-t="ft_terms">Terms</a><a href="/software-terms/" data-t="ft_software_terms">Software terms</a><a href="/grievance/" data-t="ft_grievance">Grievance</a><a href="/contact/" data-t="ft_contact">Contact</a></nav>
+</div></footer>
+<div id="pt-fm" hidden><span data-k="fill" data-t="fm_fill">Please fill the highlighted fields.</span><span data-k="sending" data-t="fm_sending">Sending...</span><span data-k="rate" data-t="fm_rate">Too many submissions. Please try again later.</span><span data-k="cfail" data-t="fm_cfail">Captcha failed. Please try again.</span><span data-k="cmiss" data-t="fm_cmiss">Please complete the captcha.</span><span data-k="err" data-t="fm_err">Something went wrong. Please try again.</span><span data-k="net" data-t="fm_net">Network error. Please try again.</span></div>
+<!--/pt:footer-->
 
-<script src="/assets/forms.js"></script>
+<script src="/assets/forms.js?v=3"></script>
 </body>
 </html>
