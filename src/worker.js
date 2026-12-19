@@ -129,7 +129,7 @@ async function handleListing(slug, env, ctx) {
 
 /* ---------- sitemap (static pages + approved listings) ---------- */
 async function handleSitemap(env, ctx) {
-  const pages = ['/', '/directory/', '/leads/', '/list-your-business/', '/enquiry/import-export/', '/enquiry/local-trade/', '/contact/', '/privacy/', '/terms/', '/software/', '/software/poultry-trader-flow/', '/software/poultry-retailer-flow/', '/software/poultry-farmer-flow/', '/software-terms/', '/grievance/'];
+  const pages = ['/', '/directory/', '/leads/', '/list-your-business/', '/enquiry/import-export/', '/enquiry/local-trade/', '/contact/', '/privacy/', '/terms/', '/software/', '/software/poultry-trader-flow/', '/software/poultry-retailer-flow/', '/software/poultry-farmer-flow/', '/software/poultry-processing-flow/', '/software-terms/', '/grievance/'];
   let urls = pages.map((p) => `<url><loc>${SITE}${p}</loc></url>`);
   try {
     const data = JSON.parse(await getFeedText(env, ctx, 'listings'));

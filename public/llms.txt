@@ -13,10 +13,11 @@
 
 ## Software (India)
 
-- [Software overview](https://poultrytrading.com/software/): accounting and management software for poultry traders, retailers and farmers.
+- [Software overview](https://poultrytrading.com/software/): accounting and management software for poultry traders, retailers, farmers and processing plants.
 - [Poultry Trader Flow](https://poultrytrading.com/software/poultry-trader-flow/): billing, shrinkage tracking, credit ledger and daily reports for wholesale poultry traders. Available now.
-- [Poultry Retailer Flow](https://poultrytrading.com/software/poultry-retailer-flow/): shop management software for retail chicken shops. Launching soon.
-- [Poultry Farmer Flow](https://poultrytrading.com/software/poultry-farmer-flow/): farm management software for poultry farmers. In development.
+- [Poultry Retailer Flow](https://poultrytrading.com/software/poultry-retailer-flow/): Android app for retail chicken shops: sales, cutting, stock and customer credit. Available now, 30-day free trial.
+- [Poultry Farmer Flow](https://poultrytrading.com/software/poultry-farmer-flow/): Android app for broiler farms: daily entries, feed, vaccines and batch accounts. Available now, 30-day free trial.
+- [Poultry Processing Flow](https://poultrytrading.com/software/poultry-processing-flow/): Windows desktop software for poultry processing, cutting and packing plants: batches and yield, cold chain, FSSAI-format labels and registers, GST bills, job work. Built for FSSAI compliance. Available now, 15-day free trial.
 
 ## Main page
 

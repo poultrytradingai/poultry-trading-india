@@ -160,3 +160,15 @@ img{max-width:100%;height:auto}
   .p-band .p-btn{flex:1 1 100%}
 }
 @media(max-width:520px){.p-tabs{gap:0}.p-tabs a{padding:12px 10px;font-size:14px;flex:1;text-align:center}}
+.p-who{color:#b6c0d4;font-size:16px;margin:-6px 0 22px;max-width:640px}
+.p-cards.top{margin-top:28px}
+.p-also{margin-top:28px;background:#fff;border:1px solid var(--pt-line);border-radius:16px;padding:22px}
+.p-also h3{font-size:19px;margin-bottom:10px}
+.p-also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px}
+.p-also li{display:flex;gap:8px;align-items:flex-start;color:var(--pt-text-2)}
+.p-also li svg{flex:none;margin-top:3px}
+.p-app-img.logo{background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--pt-line)}
+.p-app-img.logo img{width:min(78%,360px);height:auto;object-fit:contain}
+.p-tag.g{background:#e3f6ea;color:#13703a!important}
+@media(min-width:900px){.p-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.p-tab-f{display:none}}

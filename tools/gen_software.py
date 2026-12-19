@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 STR = {}  # key -> (hinglish, en, hi)
 GTM = 'GTM-5F4P8CHG'
 SITE = 'https://poultrytrading.com'
-CSS_V = 3
+CSS_V = 5
 
 
 def t(key, tri, tag='span', attrs=''):
@@ -201,6 +201,73 @@ for k in ('retailer', 'farmer'):
     p['cta_btn'] = ('Free trial shuru karo', 'Start the free trial', 'फ़्री ट्रायल शुरू करें')
 
 
+# ---------- Poultry Processing Flow (desktop; no screenshots yet) ----------
+TRIAL15 = ('15 din free trial — pasand aaye tabhi plan lo', '15-day free trial: buy a plan only if you like it', '15 दिन फ़्री ट्रायल — पसंद आए तभी प्लान लें')
+PRODUCTS['processing'] = dict(
+  slug='poultry-processing-flow', name='Poultry Processing Flow', short='Processing Flow', kind='desktop', os='Windows',
+  title='Poultry Processing Flow: Software for Chicken Processing, Cutting and Packing Plants | PoultryTrading',
+  desc='Software for poultry processing, cutting and packing plants: batches and yield, cold chain, FSSAI-format labels and registers, GST bills, job work, crates and ledgers. Windows desktop. From ₹24,999. 15-day free trial.',
+  og='/assets/logos/poultry-processing-flow.png',
+  status=('FSSAI compliance ke liye bana', 'Built for FSSAI compliance', 'FSSAI अनुपालन के लिए बना'),
+  sub=('Zinda birds andar, packed chicken bahar. Har batch, har kg, har bill: yield, cold chain, GST aur FSSAI registers ek jagah.',
+       'Live birds in, packed chicken out. Every batch, every kg, every bill: yield, cold chain, GST and FSSAI registers in one place.',
+       'ज़िंदा पक्षी अंदर, पैक्ड चिकन बाहर। हर बैच, हर किलो, हर बिल: यील्ड, कोल्ड चेन, GST और FSSAI रजिस्टर एक जगह।'),
+  who=('Poultry processing plant, cutting unit aur packaging unit ke liye — apni bikri, clients ke liye job work, ya dono.',
+       'For poultry processing plants, cutting units and packaging units that do own sales, job work for clients, or both.',
+       'पोल्ट्री प्रोसेसिंग प्लांट, कटिंग यूनिट और पैकेजिंग यूनिट के लिए — अपनी बिक्री, क्लाइंट के लिए जॉब वर्क, या दोनों।'),
+  cta1=('15 din free trial shuru karo', 'Start 15-day free trial', '15 दिन फ़्री ट्रायल शुरू करें'),
+  cta1_wa='Hi, I want the 15-day free trial of Poultry Processing Flow.',
+  cta2=('WhatsApp karo', 'WhatsApp us', 'WhatsApp करें'),
+  cta2_wa='Hi, I want to know more about Poultry Processing Flow.',
+  trial=('15 din free trial. Pasand aaye tabhi plan lo.', '15-day free trial. Buy a plan only if you like it.', '15 दिन फ़्री ट्रायल। पसंद आए तभी प्लान लें।'),
+  feat_h=('Kya kaam aata hai?', 'What it does', 'क्या काम आता है?'),
+  cards=[(('Batch aur yield', 'Batches & yield', 'बैच और यील्ड'), ('Birds, zinda wazan, raste mein mare, cut-wise output, CP ke saath aur bina yield %.', 'Birds, live weight, deaths in transit, cut-wise output, yield % with and without CP.', 'पक्षी, ज़िंदा वज़न, रास्ते में मरे, कट-वाइज़ आउटपुट, CP के साथ और बिना यील्ड %।')),
+         (('Processing aur cold chain', 'Processing & cold chain', 'प्रोसेसिंग और कोल्ड चेन'), ('Scalding aur chiller log, chiller/freezer temperature register, range se bahar hone pe alert.', 'Scalding and chiller log, chiller/freezer temperature register, out-of-range alerts.', 'स्कैल्डिंग और चिलर लॉग, चिलर/फ़्रीज़र तापमान रजिस्टर, रेंज से बाहर होने पर अलर्ट।')),
+         (('Packing aur label', 'Packing & labels', 'पैकिंग और लेबल'), ('Retail aur bulk pack, FSSAI-format label — batch, packed-on aur use-by date ke saath.', 'Retail and bulk packs, FSSAI-format labels with batch, packed-on and use-by dates.', 'रिटेल और बल्क पैक, FSSAI-फ़ॉर्मेट लेबल — बैच, पैक्ड-ऑन और यूज़-बाय तारीख़ के साथ।')),
+         (('Stock', 'Stock', 'स्टॉक'), ('Chilled aur frozen stock batch-wise, use-by alert, pehle expiry wala pehle bahar.', 'Chilled and frozen stock by batch, use-by alerts, first-expiry-first-out.', 'चिल्ड और फ़्रोज़न स्टॉक बैच-वाइज़, यूज़-बाय अलर्ट, पहले एक्सपायरी वाला पहले बाहर।')),
+         (('Order aur GST bill', 'Orders & GST bills', 'ऑर्डर और GST बिल'), ('Tax invoice, bill of supply, job-work invoice, credit/debit note, IGST/CGST/SGST — WhatsApp pe bhejo.', 'Tax invoice, bill of supply, job-work invoice, credit/debit notes, IGST/CGST/SGST, sent on WhatsApp.', 'टैक्स इनवॉइस, बिल ऑफ़ सप्लाई, जॉब-वर्क इनवॉइस, क्रेडिट/डेबिट नोट, IGST/CGST/SGST — WhatsApp पर भेजें।')),
+         (('Job work', 'Job work', 'जॉब वर्क'), ('Charge per bird, per zinda kg ya per output kg; client ke liye kharide birds cost pe ya cost + margin pe bill.', 'Charge per bird, per live kg or per output kg; birds bought for the client billed at cost or cost + margin.', 'चार्ज प्रति पक्षी, प्रति ज़िंदा किलो या प्रति आउटपुट किलो; क्लाइंट के लिए ख़रीदे पक्षी लागत पर या लागत + मार्जिन पर बिल।')),
+         (('Payment aur khata', 'Payments & ledgers', 'पेमेंट और खाता'), ('Receivables ageing, party statement, cash book, bank book, day book.', 'Receivables ageing, party statements, cash book, bank book, day book.', 'बकाया एजिंग, पार्टी स्टेटमेंट, कैश बुक, बैंक बुक, डे बुक।')),
+         (('Crate', 'Crates', 'क्रेट'), ('Har party ke crate gaye aur wapas aaye; khoye ya toote crate (photo ke saath) debit note se bill.', 'Crates out and returned per party, lost or damaged crates (with photo) billed by debit note.', 'हर पार्टी के क्रेट गए और वापस आए; खोए या टूटे क्रेट (फ़ोटो के साथ) डेबिट नोट से बिल।')),
+         (('Gaadi aur trip', 'Vehicles & trips', 'गाड़ी और ट्रिप'), ('Apni aur kiraye ki gaadi, load aur drop pe reefer temperature, per kg trip kharcha, kiraya payment.', 'Own and hired vehicles, reefer temperature at load and drop, trip cost per kg, hire payments.', 'अपनी और किराए की गाड़ी, लोड और ड्रॉप पर रीफ़र तापमान, प्रति किलो ट्रिप ख़र्च, किराया पेमेंट।')),
+         (('Kharcha aur labour', 'Expenses & labour', 'ख़र्च और लेबर'), ('Haaziri, overtime, wage sheet, per batch labour kharcha.', 'Attendance, overtime, wage sheet, labour cost per batch.', 'हाज़िरी, ओवरटाइम, वेज शीट, प्रति बैच लेबर ख़र्च।')),
+         (('FSSAI registers', 'FSSAI registers', 'FSSAI रजिस्टर'), ('Vet check, safai, pest control, paani test, worker health, training — saath mein one-click audit pack aur batch recall report.', 'Vet checks, cleaning, pest control, water tests, worker health, training, plus a one-click audit pack and a batch recall report.', 'वेट जाँच, सफ़ाई, पेस्ट कंट्रोल, पानी टेस्ट, वर्कर स्वास्थ्य, ट्रेनिंग — साथ में वन-क्लिक ऑडिट पैक और बैच रिकॉल रिपोर्ट।')),
+         (('Reports', 'Reports', 'रिपोर्ट'), ('Batch profit, yield aur shrink trend, cut share, GST register; print, PDF ya Excel.', 'Batch profit, yield and shrink trend, cut share, GST register; print, PDF or Excel.', 'बैच मुनाफ़ा, यील्ड और श्रिंक ट्रेंड, कट शेयर, GST रजिस्टर; प्रिंट, PDF या Excel।'))],
+  also_h=('Aur bhi', 'Also', 'और भी'),
+  also=[('5 bhasha: English, Hinglish, Hindi, Marathi, Urdu', '5 languages: English, Hinglish, Hindi, Marathi, Urdu', '5 भाषाएँ: English, Hinglish, हिंदी, मराठी, उर्दू'),
+        ('Roles aur permissions owner tay kare', 'Roles and permissions decided by the owner', 'रोल और परमिशन मालिक तय करे'),
+        ('Encrypted data jo aapke computer pe hi rahe', 'Encrypted data that stays on your computer', 'एन्क्रिप्टेड डेटा जो आपके कंप्यूटर पर ही रहे'),
+        ('Automatic backup', 'Automatic backups', 'ऑटोमैटिक बैकअप')],
+  plans_sub=('Desktop ka ek baar license. Mobile wale plans mein monthly sync charge.', 'One-time licence for the desktop. Plans with phones have a monthly sync charge.', 'डेस्कटॉप का एक बार लाइसेंस। मोबाइल वाले प्लान में मंथली सिंक चार्ज।'),
+  plans=[dict(id='desk', name=('Desktop Only', 'Desktop Only', 'Desktop Only'), dev=('1 Windows desktop', '1 Windows desktop', '1 Windows डेस्कटॉप'), price='24,999', mrp='29,999', monthly=None,
+              feat=[('Windows desktop software', 'Windows desktop software', 'Windows डेस्कटॉप सॉफ़्टवेयर'), SUP, TRIAL15]),
+         dict(id='growth', pop=True, name=('Growth · Owner Reports', 'Growth · Owner Reports', 'Growth · Owner Reports'), dev=('1 desktop + 5 phones', '1 desktop + 5 phones', '1 डेस्कटॉप + 5 फ़ोन'), price='39,999', mrp='49,999', monthly='1,499', mnote=('Mobile sync', 'Mobile sync', 'मोबाइल सिंक'),
+              feat=[('Windows desktop software', 'Windows desktop software', 'Windows डेस्कटॉप सॉफ़्टवेयर'), ('Owner app — reports dekhne ke liye', 'Owner app to view reports', 'मालिक ऐप — रिपोर्ट देखने के लिए'), SUP, TRIAL15]),
+         dict(id='full', name=('Full Control', 'Full Control', 'Full Control'), dev=('1 desktop + 10 phones', '1 desktop + 10 phones', '1 डेस्कटॉप + 10 फ़ोन'), price='59,999', mrp='79,999', monthly='2,999', mnote=('Full control sync', 'Full control sync', 'फ़ुल कंट्रोल सिंक'),
+              feat=[('Windows desktop software', 'Windows desktop software', 'Windows डेस्कटॉप सॉफ़्टवेयर'), ('Poora mobile app — plant, delivery aur collection entry', 'Full mobile app for plant, delivery and collection entries', 'पूरा मोबाइल ऐप — प्लांट, डिलीवरी और वसूली एंट्री'), SUP, TRIAL15]),
+         dict(id='multi', contact=True, name=('Kai desktop / plant', 'Several desktops / plants', 'कई डेस्कटॉप / प्लांट'), dev=('Aapke setup ke hisaab se', 'Priced for your setup', 'आपके सेटअप के हिसाब से'), price=None, mrp=None, monthly=None,
+              feat=[SUP, TRIAL15])],
+  plans_note=('Growth aur Full Control ke mobile apps jald aa rahe hain. Desktop Only abhi available hai.', 'Growth and Full Control mobile apps are coming soon. Desktop Only is available now.', 'Growth और Full Control के मोबाइल ऐप जल्द आ रहे हैं। Desktop Only अभी उपलब्ध है।'),
+  plan_cta=('WhatsApp pe lo', 'Get it on WhatsApp', 'WhatsApp पर लें'),
+  steps=[(('WhatsApp karo', 'WhatsApp us', 'WhatsApp करें'), ('“Processing Flow chahiye” likh ke bhejo.', 'Send “I want Processing Flow”.', '“Processing Flow चाहिए” लिखकर भेजें।')),
+         (('Setup file lo', 'Get the setup file', 'सेटअप फ़ाइल लें'), ('Hum WhatsApp pe setup file bhejenge. 15 din free chalao.', 'We send the setup file on WhatsApp. Use it free for 15 days.', 'हम WhatsApp पर सेटअप फ़ाइल भेजेंगे। 15 दिन फ़्री चलाएँ।')),
+         (('Install karo', 'Install', 'इंस्टॉल करें'), ('Double click — ho gaya. Setup mein hum WhatsApp pe saath hain.', 'Double-click and you are done. We help on WhatsApp during setup.', 'डबल क्लिक — हो गया। सेटअप में हम WhatsApp पर साथ हैं।')),
+         (('Plan lo', 'Pick a plan', 'प्लान लें'), ('Pasand aaye toh UPI se payment. Data wahi rahega.', 'Like it? Pay by UPI. Your data stays.', 'पसंद आए तो UPI से पेमेंट। डेटा वही रहेगा।'))],
+  faq=[(('Kya yeh FSSAI certified hai?', 'Is it FSSAI certified?', 'क्या यह FSSAI सर्टिफ़ाइड है?'), ('FSSAI software ko certify nahi karta. PPF FSSAI compliance ke liye bana hai: FSSAI audit mein jo registers, labels aur records maange jaate hain, woh sab rakhta hai.', 'FSSAI does not certify software. PPF is built for FSSAI compliance: it keeps the registers, labels and records an FSSAI audit asks for.', 'FSSAI सॉफ़्टवेयर को सर्टिफ़ाई नहीं करता। PPF FSSAI अनुपालन के लिए बना है: FSSAI ऑडिट में जो रजिस्टर, लेबल और रिकॉर्ड माँगे जाते हैं, वह सब रखता है।')),
+       (('Kya mera data online jaata hai?', 'Does my data go online?', 'क्या मेरा डेटा ऑनलाइन जाता है?'), ('Nahi. Desktop Only pe data aapke computer pe encrypted rehta hai, backup aapke chune folder ya USB drive mein.', 'No. On Desktop Only, data stays encrypted on your computer, with backups to a folder or USB drive you choose.', 'नहीं। Desktop Only पर डेटा आपके कंप्यूटर पर एन्क्रिप्टेड रहता है, बैकअप आपके चुने फ़ोल्डर या USB ड्राइव में।')),
+       (('Job work ke liye chalega?', 'Does it work for job work?', 'क्या जॉब वर्क के लिए चलेगा?'), ('Haan: apni bikri, job work ya dono — har client ka alag rate.', 'Yes: own sales, job work or both, with separate rates per client.', 'हाँ: अपनी बिक्री, जॉब वर्क या दोनों — हर क्लाइंट का अलग रेट।')),
+       (('GST codes?', 'GST codes?', 'GST कोड?'), ('Poori tarah configurable. Codes aur rates apne CA se confirm karo.', 'Fully configurable. Confirm the codes and rates with your CA.', 'पूरी तरह कॉन्फ़िगर करने योग्य। कोड और रेट अपने CA से कन्फ़र्म करें।')),
+       (('Trial?', 'Trial?', 'ट्रायल?'), ('Poore desktop app pe 15 din free. Koi payment nahi.', '15 days free on the full desktop app. No payment needed.', 'पूरे डेस्कटॉप ऐप पर 15 दिन फ़्री। कोई पेमेंट नहीं।'))],
+  cta_title=('Ready ho? WhatsApp karo — install tak poori madad.', 'Ready? WhatsApp us — we help you all the way to install.', 'तैयार हैं? WhatsApp करें — इंस्टॉल तक पूरी मदद।'),
+  cta_btn=('15 din free trial shuru karo', 'Start 15-day free trial', '15 दिन फ़्री ट्रायल शुरू करें'),
+ )
+
+
+def logo_src(p):
+    v = '?v=2' if p['slug'] in ('poultry-retailer-flow', 'poultry-farmer-flow') else ''
+    return f'/assets/logos/{p["slug"]}.webp{v}', (154 if p['slug'] == 'poultry-trader-flow' else 144)
+
+
 def head(title, desc, canonical, ld, image=None, extra_css=()):
     og_img = f'<meta property="og:image" content="{SITE}{image}">' if image else ''
     css = ''.join(f'<link rel="stylesheet" href="{c}">' for c in extra_css)
@@ -249,16 +316,25 @@ v.addEventListener('click',go,{once:true});v.addEventListener('keydown',function
 
 def tabs(active):
     out = []
-    for k in ('trader', 'retailer', 'farmer'):
+    for k in ('trader', 'retailer', 'farmer', 'processing'):
         p = PRODUCTS[k]
         cur = ' aria-current="page"' if k == active else ''
-        out.append(f'<a href="/software/{p["slug"]}/"{cur}>{p["short"]}</a>')
+        w = p['short'].replace(' Flow', '')
+        out.append(f'<a href="/software/{p["slug"]}/"{cur}>{w}<span class="p-tab-f"> Flow</span></a>')
     return '<nav class="p-tabs" aria-label="Software">' + ''.join(out) + '</nav>'
 
 
 def plan_card(k, i, pl, p):
     pre = f'{k}_pl{i}'
     pop = pl.get('pop')
+    if pl.get('contact'):
+        feats = ''.join(f'<li>{TICK}{t(f"{pre}_f{j}", f)}</li>' for j, f in enumerate(pl['feat']))
+        return f'''<article class="p-plan">
+<h3>{t(pre + "_name", pl["name"], "span")}</h3>
+{t(pre + "_dev", pl["dev"], "span", 'class="p-dev"')}
+<ul>{feats}</ul>
+<a class="p-btn" href="{wa(f'Hi, I need {p["name"]} for several desktops / plants.')}" rel="nofollow">{WA_ICON}{t(k + "_cta2", p["cta2"])}</a>
+</article>'''
     badge = t(f'sw_popular', POPULAR, 'span', 'class="p-pop"') if pop else ''
     if pl['monthly']:
         monthly = (f'<div class="p-mon"><b>+ ₹{pl["monthly"]}{t("sw_per_month", PER_MONTH)}</b>'
@@ -267,7 +343,7 @@ def plan_card(k, i, pl, p):
         monthly = f'<div class="p-mon none"><b>{t("sw_no_monthly", NO_MONTHLY)}</b>{t("sw_lifetime", LIFETIME, "span")}</div>'
     feats = ''.join(f'<li>{TICK}{t(f"{pre}_f{j}", f)}</li>' for j, f in enumerate(pl['feat']))
     name_en = pl['name'][1]
-    href = wa(f'Hi, I want {p["name"]} — {name_en} plan.') if k == 'trader' else wa(p['cta1_wa'])
+    href = wa(f'Hi, I want {p["name"]} — {name_en} plan.') if k in ('trader', 'processing') else wa(p['cta1_wa'])
     cta = p['plan_cta']
     return f'''<article class="p-plan{' pop' if pop else ''}">{badge}
 <h3>{t(pre + "_name", pl["name"], "span")}</h3>
@@ -285,28 +361,35 @@ def product_page(k):
     phone = p['kind'] == 'phone'
     ls = f' data-ls="{p["langs"]}"' if p.get('langs') else ''
     canonical = f'{SITE}/software/{p["slug"]}/'
-    shots = [z[2] for z in p['zig']] + [g[0] for g in p['gallery']]
-    prices = [int(pl['price'].replace(',', '')) for pl in p['plans']]
+    shots = [z[2] for z in p.get('zig', [])] + [g[0] for g in p.get('gallery', [])]
+    prices = [int(pl['price'].replace(',', '')) for pl in p['plans'] if pl['price']]
     ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': p['name'], 'applicationCategory': 'BusinessApplication',
-          'operatingSystem': 'Windows, Android' if k == 'trader' else 'Android', 'url': canonical, 'description': p['desc'],
-          'screenshot': [SITE + s for s in shots[:6]],
+          'operatingSystem': p.get('os') or ('Windows, Android' if k == 'trader' else 'Android'), 'url': canonical, 'description': p['desc'],
           'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'INR', 'lowPrice': min(prices), 'highPrice': max(prices), 'offerCount': len(prices)},
           'publisher': {'@type': 'Organization', 'name': 'PoultryTrading', 'url': SITE + '/'}}
-    out = head(p['title'], p['desc'], canonical, ld, p['hero'])
-    hw, hh = p['hero_wh']
+    if shots:
+        ld['screenshot'] = [SITE + s for s in shots[:6]]
+    out = head(p['title'], p['desc'], canonical, ld, p.get('og') or p['hero'])
+    hw, hh = p.get('hero_wh', (0, 0))
+    lsrc, lw = logo_src(p)
+    hero_img = f'<img class="p-hero-img" src="{p["hero"]}"{ls} width="{hw}" height="{hh}" alt="{html.escape(p["name"])}" fetchpriority="high">' if p.get('hero') else ''
+    who = t(k + "_who", p["who"], "p", 'class="p-who"') if p.get('who') else ''
+    cta2 = (f'<a class="p-btn ghost big" href="{wa(p["cta2_wa"])}" rel="nofollow">{WA_ICON}{t(k + "_cta2", p["cta2"])}</a>' if p.get('cta2')
+            else f'<a class="p-btn ghost big" href="#plans">{t("sw_see_plans", ("Plans dekho ↓", "See plans ↓", "प्लान देखें ↓"))}</a>')
     out += f'''<main id="main">
 <section class="p-hero{' phone' if phone else ''}">
 <div class="p-wrap">{tabs(k)}</div>
-<div class="p-wrap p-hero-in">
+<div class="p-wrap p-hero-in{'' if hero_img else ' solo'}">
 <div class="p-hero-txt">
-<img class="p-hero-logo" src="/assets/logos/{p["slug"]}.webp{"" if p["slug"] == "poultry-trader-flow" else "?v=2"}" alt="" width="{154 if p["slug"] == "poultry-trader-flow" else 144}" height="64">
+<img class="p-hero-logo" src="{lsrc}" alt="" width="{lw}" height="64">
 <p class="p-status"><i></i>{t(k + "_status", p["status"])}</p>
 <h1>{p["name"]}</h1>
 {t(k + "_sub", p["sub"], "p", 'class="p-sub"')}
-<div class="p-ctas"><a class="p-btn or big" href="{wa(p["cta1_wa"])}" rel="nofollow">{WA_ICON}{t(k + "_cta1", p["cta1"])}</a><a class="p-btn ghost big" href="#plans">{t("sw_see_plans", ("Plans dekho ↓", "See plans ↓", "प्लान देखें ↓"))}</a></div>
+{who}
+<div class="p-ctas"><a class="p-btn or big" href="{wa(p["cta1_wa"])}" rel="nofollow">{WA_ICON}{t(k + "_cta1", p["cta1"])}</a>{cta2}</div>
 {t(k + "_trial", p["trial"], "p", 'class="p-trial"')}
 </div>
-<img class="p-hero-img" src="{p["hero"]}"{ls} width="{hw}" height="{hh}" alt="{html.escape(p["name"])}" fetchpriority="high">
+{hero_img}
 </div>
 </section>
 '''
@@ -319,28 +402,37 @@ def product_page(k):
 </section>
 '''
     rows = ''
-    for i, (ti, tx, img) in enumerate(p['zig']):
+    for i, (ti, tx, img) in enumerate(p.get('zig', [])):
         rows += f'''<div class="p-zig{' rev' if i % 2 else ''}">
 <div class="p-zig-txt"><span class="p-num">{i + 1}</span>{t(f"{k}_z{i}_h", ti, "h3")}{t(f"{k}_z{i}_p", tx, "p")}</div>
 <img src="{img}"{ls} alt="{reg(f"{k}_z{i}_h", ti)}" data-t-alt="{k}_z{i}_h" loading="lazy" class="{'ph' if phone else 'dt'}">
 </div>
 '''
     cards = ''.join(f'<div class="p-card">{t(f"{k}_c{i}_h", a, "h3")}{t(f"{k}_c{i}_p", b, "p")}</div>' for i, (a, b) in enumerate(p['cards']))
+    also = ''
+    if p.get('also'):
+        also = (f'<div class="p-also">{t(k + "_also_h", p["also_h"], "h3")}<ul>'
+                + ''.join(f'<li>{TICK}{t(f"{k}_al{i}", a)}</li>' for i, a in enumerate(p['also'])) + '</ul></div>')
+    lead = t("sw_what_p", ("Asli app ke asli screens.", "Real screens from the real app.", "असली ऐप की असली स्क्रीन।"), "p", 'class="p-lead"') if rows else ''
     out += f'''<section class="p-wrap p-sec">
 {t("sw_what_h", ("Kya kaam aata hai?", "What it does", "क्या काम आता है?"), "h2")}
-{t("sw_what_p", ("Asli app ke asli screens.", "Real screens from the real app.", "असली ऐप की असली स्क्रीन।"), "p", 'class="p-lead"')}
-<div class="p-zigs">{rows}</div>
-<div class="p-cards">{cards}</div>
+{lead}
+{f'<div class="p-zigs">{rows}</div>' if rows else ''}
+<div class="p-cards{'' if rows else ' top'}">{cards}</div>
+{also}
 </section>
 '''
-    figs = ''.join(f'<figure><img src="{img}"{ls} alt="{reg(f"{k}_g{i}", cap)}" data-t-alt="{k}_g{i}" loading="lazy">{t(f"{k}_g{i}", cap, "figcaption")}</figure>' for i, (img, cap) in enumerate(p['gallery']))
-    out += f'''<section class="p-dark">
+    figs = ''.join(f'<figure><img src="{img}"{ls} alt="{reg(f"{k}_g{i}", cap)}" data-t-alt="{k}_g{i}" loading="lazy">{t(f"{k}_g{i}", cap, "figcaption")}</figure>' for i, (img, cap) in enumerate(p.get('gallery', [])))
+    if p.get('gallery'):
+        out += f'''<section class="p-dark">
 <div class="p-wrap p-sec">
 <div class="p-gal-h">{t("sw_gal_h", ("Aur screens dekho", "More screens", "और स्क्रीन देखें"), "h2")}{t("sw_swipe", ("Swipe karo →", "Swipe →", "स्वाइप करें →"), "span")}</div>
 <div class="p-gal{' phone' if phone else ''}" tabindex="0" role="region" aria-label="Screens">{figs}</div>
 </div>
 </section>
-<section class="p-wrap p-sec">
+'''
+    if p.get('game'):
+        out += f'''<section class="p-wrap p-sec">
 <div class="p-game">
 <div class="p-game-txt"><span class="p-game-ico">{PAD}</span><span><strong>{t("sw_game_h", ("Khud try karo — practice game", "Try it yourself — practice game", "ख़ुद आज़माएँ — प्रैक्टिस गेम"))}</strong>{t(k + "_game", p["game"])}</span></div>
 <a class="p-btn big" href="{wa(f"Hi, please send me the practice game link for {p['name']}.")}" rel="nofollow">{WA_ICON}{t("sw_game_btn", ("Game ka link mangao", "Get the game link", "गेम का लिंक मँगाएँ"))}</a>
@@ -378,32 +470,38 @@ def index_page():
     canonical = f'{SITE}/software/'
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/software/{PRODUCTS[k]["slug"]}/', 'name': PRODUCTS[k]['name']}
-        for i, k in enumerate(('trader', 'retailer', 'farmer'))]}
-    out = head('Poultry Software for Traders, Retail Shops and Farms | PoultryTrading',
-               'Billing and accounts software for poultry: Trader Flow for wholesale traders (Windows + Android), Retailer Flow for chicken shops and Farmer Flow for broiler farms (Android, 30-day free trial).',
+        for i, k in enumerate(('trader', 'retailer', 'farmer', 'processing'))]}
+    out = head('Poultry Software for Traders, Retail Shops, Farms and Processing Plants | PoultryTrading',
+               'Billing and accounts software for poultry: Trader Flow for wholesale traders (Windows + Android), Retailer Flow for chicken shops, Farmer Flow for broiler farms (Android, 30-day free trial) and Processing Flow for processing plants (Windows, 15-day free trial).',
                canonical, ld)
     who = {'trader': (('Wholesale trader ke liye', 'For wholesale traders', 'होलसेल ट्रेडर के लिए'), ('Bill, lorry, shrinkage, party khata, reports.', 'Billing, lorries, shrinkage, party ledger, reports.', 'बिल, लॉरी, श्रिंकेज, पार्टी खाता, रिपोर्ट।'), ('Windows + Android', 'Windows + Android', 'Windows + Android')),
            'retailer': (('Chicken dukaan ke liye', 'For chicken shops', 'चिकन दुकान के लिए'), ('Bikri, kaati, stock, customer khata.', 'Sales, cutting, stock, customer credit.', 'बिक्री, कटाई, स्टॉक, ग्राहक खाता।'), ('Android · 30 din free', 'Android · 30 days free', 'Android · 30 दिन फ़्री')),
+           'processing': (('Processing plant ke liye', 'For processing plants', 'प्रोसेसिंग प्लांट के लिए'), ('Chicken processing, cutting aur packing plant ke liye software', 'Software for chicken processing, cutting and packing plants', 'चिकन प्रोसेसिंग, कटिंग और पैकिंग प्लांट के लिए सॉफ़्टवेयर'), ('Windows desktop (Growth aur Full Control mein mobile apps)', 'Windows desktop (mobile apps in Growth and Full Control)', 'Windows डेस्कटॉप (Growth और Full Control में मोबाइल ऐप)')),
            'farmer': (('Broiler farm ke liye', 'For broiler farms', 'ब्रॉयलर फ़ार्म के लिए'), ('Daily entry, daana, vaccine, batch hisaab.', 'Daily entry, feed, vaccines, batch accounts.', 'रोज़ की एंट्री, दाना, वैक्सीन, बैच हिसाब।'), ('Android · 30 din free', 'Android · 30 days free', 'Android · 30 दिन फ़्री'))}
     cards = ''
-    for k in ('trader', 'retailer', 'farmer'):
+    for k in ('trader', 'retailer', 'farmer', 'processing'):
         p = PRODUCTS[k]
         a, b, c = who[k]
-        low = min(p['plans'], key=lambda x: int(x['price'].replace(',', '')))
+        low = min((x for x in p['plans'] if x['price']), key=lambda x: int(x['price'].replace(',', '')))
+        lsrc, lw = logo_src(p)
+        cls = ' phone' if p['kind'] == 'phone' else ''
+        lsa = f' data-ls="{p["langs"]}"' if p.get('langs') else ''
+        img = (f'<span class="p-app-img{cls}"><img src="{p["hero"]}"{lsa} alt="" loading="lazy"></span>' if p.get('hero')
+               else f'<span class="p-app-img logo"><img src="{p["og"]}" alt="{p["name"]}" loading="lazy"></span>')
         ls = f' data-ls="{p["langs"]}"' if p.get('langs') else ''
         cards += f'''<a class="p-app" href="/software/{p["slug"]}/">
-<span class="p-app-img{' phone' if p['kind'] == 'phone' else ''}"><img src="{p["hero"]}"{ls} alt="" loading="lazy"></span>
-<span class="p-app-txt"><img class="p-logo" src="/assets/logos/{p["slug"]}.webp{"" if p["slug"] == "poultry-trader-flow" else "?v=2"}" alt="{p["name"]}" width="{154 if p["slug"] == "poultry-trader-flow" else 144}" height="64">
-{t(f"swi_{k}_who", a, "strong")}{t(f"swi_{k}_what", b)}{t(f"swi_{k}_tag", c, "span", 'class="p-tag"')}
+{img}
+<span class="p-app-txt">{'' if k == 'processing' else f'<img class="p-logo" src="{lsrc}" alt="{p["name"]}" width="{lw}" height="64">'}
+{t(f"swi_{k}_who", a, "strong")}{t(f"swi_{k}_what", b)}{t(f"swi_{k}_tag", c, "span", 'class="p-tag"')}{t("h_trial15", ("15 din free trial — koi payment nahi", "15-day free trial, no payment", "15 दिन फ़्री ट्रायल — कोई पेमेंट नहीं"), "span", 'class="p-tag g"') if k == 'processing' else ''}
 <span class="p-from">₹{low["price"]} <s>₹{low["mrp"]}</s> {t("h_from", ("se shuru", "onwards", "से शुरू"))}</span>
-<span class="p-more">{t("h_see", ("Dekho", "See", "देखें"))} →</span></span>
+<span class="p-more">{t("h_view_plans", ("Plans dekho", "View plans", "प्लान देखें")) if k == "processing" else t("h_see", ("Dekho", "See", "देखें"))} →</span></span>
 </a>'''
     out += f'''<main id="main">
 <section class="p-hero">
 <div class="p-wrap p-hero-in solo">
 <div class="p-hero-txt">
 {t("swi_h1", ("Poultry business ka software", "Software for poultry businesses", "पोल्ट्री बिज़नेस का सॉफ़्टवेयर"), "h1")}
-{t("swi_sub", ("Trader, chicken dukaan aur broiler farm — teeno ke liye alag app. Bill, udhaar aur roz ka hisaab, bina jhanjhat.", "Separate apps for traders, chicken shops and broiler farms. Billing, credit and daily accounts, made simple.", "ट्रेडर, चिकन दुकान और ब्रॉयलर फ़ार्म — तीनों के लिए अलग ऐप। बिल, उधार और रोज़ का हिसाब, बिना झंझट।"), "p", 'class="p-sub"')}
+{t("swi_sub", ("Trader, chicken dukaan, broiler farm aur processing plant — sabke liye alag software. Bill, udhaar aur roz ka hisaab, bina jhanjhat.", "Separate software for traders, chicken shops, broiler farms and processing plants. Billing, credit and daily accounts, made simple.", "ट्रेडर, चिकन दुकान, ब्रॉयलर फ़ार्म और प्रोसेसिंग प्लांट — सबके लिए अलग सॉफ़्टवेयर। बिल, उधार और रोज़ का हिसाब, बिना झंझट।"), "p", 'class="p-sub"')}
 </div>
 </div>
 </section>
