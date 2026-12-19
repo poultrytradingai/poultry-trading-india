@@ -741,5 +741,15 @@
  "h_app_processing": "Software for chicken processing, cutting and packing plants",
  "h_ppf_platform": "Windows desktop (mobile apps in Growth and Full Control)",
  "h_trial15": "15-day free trial, no payment",
- "h_view_plans": "View plans"
+ "h_view_plans": "View plans",
+ "processing_g0": "Batch — lifting and arrival",
+ "processing_g1": "Chiller and freezer temperatures",
+ "processing_g2": "Packing and labels",
+ "processing_g3": "GST tax invoice",
+ "processing_g4": "FSSAI registers and reminders",
+ "processing_g5": "Yield and shrink report",
+ "processing_g6": "Cut share",
+ "processing_g7": "Receivables ageing",
+ "processing_g8": "Crate tracking",
+ "processing_g9": "Stock by batch, with use-by"
 }

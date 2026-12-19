@@ -741,5 +741,15 @@
  "h_app_processing": "Chicken processing, cutting aur packing plant ke liye software",
  "h_ppf_platform": "Windows desktop (Growth aur Full Control mein mobile apps)",
  "h_trial15": "15 din free trial — koi payment nahi",
- "h_view_plans": "Plans dekho"
+ "h_view_plans": "Plans dekho",
+ "processing_g0": "Batch — lifting aur arrival",
+ "processing_g1": "Chiller aur freezer temperature",
+ "processing_g2": "Packing aur label",
+ "processing_g3": "GST tax invoice",
+ "processing_g4": "FSSAI registers aur reminders",
+ "processing_g5": "Yield aur shrink report",
+ "processing_g6": "Cut share",
+ "processing_g7": "Receivables ageing",
+ "processing_g8": "Crate hisaab",
+ "processing_g9": "Stock batch-wise, use-by ke saath"
 }

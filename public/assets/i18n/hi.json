@@ -741,5 +741,15 @@
  "h_app_processing": "चिकन प्रोसेसिंग, कटिंग और पैकिंग प्लांट के लिए सॉफ़्टवेयर",
  "h_ppf_platform": "Windows डेस्कटॉप (Growth और Full Control में मोबाइल ऐप)",
  "h_trial15": "15 दिन फ़्री ट्रायल — कोई पेमेंट नहीं",
- "h_view_plans": "प्लान देखें"
+ "h_view_plans": "प्लान देखें",
+ "processing_g0": "बैच — लिफ़्टिंग और अराइवल",
+ "processing_g1": "चिलर और फ़्रीज़र तापमान",
+ "processing_g2": "पैकिंग और लेबल",
+ "processing_g3": "GST टैक्स इनवॉइस",
+ "processing_g4": "FSSAI रजिस्टर और रिमाइंडर",
+ "processing_g5": "यील्ड और श्रिंक रिपोर्ट",
+ "processing_g6": "कट शेयर",
+ "processing_g7": "बकाया एजिंग",
+ "processing_g8": "क्रेट हिसाब",
+ "processing_g9": "स्टॉक बैच-वाइज़, यूज़-बाय के साथ"
 }

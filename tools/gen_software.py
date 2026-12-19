@@ -208,6 +208,17 @@ PRODUCTS['processing'] = dict(
   title='Poultry Processing Flow: Software for Chicken Processing, Cutting and Packing Plants | PoultryTrading',
   desc='Software for poultry processing, cutting and packing plants: batches and yield, cold chain, FSSAI-format labels and registers, GST bills, job work, crates and ledgers. Windows desktop. From ₹24,999. 15-day free trial.',
   og='/assets/logos/poultry-processing-flow.png',
+  hero='/assets/screens/ppf/dashboard.webp', hero_wh=(1200, 717),
+  gallery=[('/assets/screens/ppf/batch-intake.webp', ('Batch — lifting aur arrival', 'Batch — lifting and arrival', 'बैच — लिफ़्टिंग और अराइवल')),
+           ('/assets/screens/ppf/chiller.webp', ('Chiller aur freezer temperature', 'Chiller and freezer temperatures', 'चिलर और फ़्रीज़र तापमान')),
+           ('/assets/screens/ppf/packing.webp', ('Packing aur label', 'Packing and labels', 'पैकिंग और लेबल')),
+           ('/assets/screens/ppf/tax-invoice.webp', ('GST tax invoice', 'GST tax invoice', 'GST टैक्स इनवॉइस')),
+           ('/assets/screens/ppf/fssai.webp', ('FSSAI registers aur reminders', 'FSSAI registers and reminders', 'FSSAI रजिस्टर और रिमाइंडर')),
+           ('/assets/screens/ppf/yield.webp', ('Yield aur shrink report', 'Yield and shrink report', 'यील्ड और श्रिंक रिपोर्ट')),
+           ('/assets/screens/ppf/cut-share.webp', ('Cut share', 'Cut share', 'कट शेयर')),
+           ('/assets/screens/ppf/ledgers.webp', ('Receivables ageing', 'Receivables ageing', 'बकाया एजिंग')),
+           ('/assets/screens/ppf/crates.webp', ('Crate hisaab', 'Crate tracking', 'क्रेट हिसाब')),
+           ('/assets/screens/ppf/stock.webp', ('Stock batch-wise, use-by ke saath', 'Stock by batch, with use-by', 'स्टॉक बैच-वाइज़, यूज़-बाय के साथ'))],
   status=('FSSAI compliance ke liye bana', 'Built for FSSAI compliance', 'FSSAI अनुपालन के लिए बना'),
   sub=('Zinda birds andar, packed chicken bahar. Har batch, har kg, har bill: yield, cold chain, GST aur FSSAI registers ek jagah.',
        'Live birds in, packed chicken out. Every batch, every kg, every bill: yield, cold chain, GST and FSSAI registers in one place.',
@@ -491,7 +502,7 @@ def index_page():
         ls = f' data-ls="{p["langs"]}"' if p.get('langs') else ''
         cards += f'''<a class="p-app" href="/software/{p["slug"]}/">
 {img}
-<span class="p-app-txt">{'' if k == 'processing' else f'<img class="p-logo" src="{lsrc}" alt="{p["name"]}" width="{lw}" height="64">'}
+<span class="p-app-txt">{'' if not p.get('hero') else f'<img class="p-logo" src="{lsrc}" alt="{p["name"]}" width="{lw}" height="64">'}
 {t(f"swi_{k}_who", a, "strong")}{t(f"swi_{k}_what", b)}{t(f"swi_{k}_tag", c, "span", 'class="p-tag"')}{t("h_trial15", ("15 din free trial — koi payment nahi", "15-day free trial, no payment", "15 दिन फ़्री ट्रायल — कोई पेमेंट नहीं"), "span", 'class="p-tag g"') if k == 'processing' else ''}
 <span class="p-from">₹{low["price"]} <s>₹{low["mrp"]}</s> {t("h_from", ("se shuru", "onwards", "से शुरू"))}</span>
 <span class="p-more">{t("h_view_plans", ("Plans dekho", "View plans", "प्लान देखें")) if k == "processing" else t("h_see", ("Dekho", "See", "देखें"))} →</span></span>
